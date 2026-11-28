@@ -23,6 +23,8 @@ const base = basePath.endsWith('/') ? basePath : `${basePath}/`
 const site = siteUrl.replace(/\/+$/, '')
 
 let template = await readFile(resolve(dist, 'index.html'), 'utf8')
+// Remove o aviso de "publicação errada" (ele só serve para os arquivos-fonte)
+template = template.replace(/\s*<!-- Este aviso[\s\S]*?<div id="aviso-publicacao"[\s\S]*?<\/div>\n/, '\n')
 
 // Pré-carrega as fontes usadas logo no início da página (evita "piscar" o texto)
 const assets = readdirSync(resolve(dist, 'assets'))

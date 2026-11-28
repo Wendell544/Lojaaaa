@@ -6,13 +6,16 @@ import './styles/index.css'
 
 const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/'
 const container = document.getElementById('root')!
+document.getElementById('aviso-publicacao')?.remove()
 
 // Endereços antigos com ".html" (ex.: /produto/batom.html) viram o endereço limpo
 if (/\.html$/.test(window.location.pathname)) {
   const clean = window.location.pathname.replace(/(index)?\.html$/, '')
   window.history.replaceState(null, '', clean + window.location.search + window.location.hash)
 }
-const samePath = (a?: string, b?: string) => (a ?? '').replace(/\/+$/, '') === (b ?? '').replace(/\/+$/, '')
+// O GitHub aceita /Lojaaaa/ e /lojaaaa/: a comparação ignora maiúsculas e a barra final
+const samePath = (a?: string, b?: string) =>
+  decodeURIComponent(a ?? '').replace(/\/+$/, '').toLowerCase() === decodeURIComponent(b ?? '').replace(/\/+$/, '').toLowerCase()
 
 const app = (
   <StrictMode>

@@ -18,6 +18,12 @@
   </head>
   <body>
     <div id="root"><!--app-html--></div>
+    <!-- Este aviso só aparece se o GitHub publicar os arquivos-fonte em vez do site gerado -->
+    <div id="aviso-publicacao" style="font: 16px/1.6 system-ui, sans-serif; max-width: 560px; margin: 15vh auto; padding: 0 24px; color: #1f1f1f">
+      <p style="font-size: 20px; margin: 0 0 12px"><strong>O site ainda não foi publicado do jeito certo.</strong></p>
+      <p style="margin: 0 0 12px">No GitHub, abra <b>Settings → Pages</b> e, em <b>Build and deployment → Source</b>, escolha <b>GitHub Actions</b> (e não “Deploy from a branch”).</p>
+      <p style="margin: 0">Depois, em <b>Actions → Publicar site</b>, clique em <b>Run workflow</b>. Em cerca de 1 minuto a loja aparece aqui.</p>
+    </div>
     <script type="module" src="/src/entry-client.tsx"></script>
   </body>
 </html>
