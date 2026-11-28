@@ -1,0 +1,28 @@
+{
+  "name": "Máscara Capilar Intensiva",
+  "category": "cabelos",
+  "subcategory": "Tratamentos",
+  "price": 109.9,
+  "salePrice": 89.9,
+  "short": "Hidratação profunda em 5 minutos para fios secos ou com química.",
+  "description": "Máscara com manteiga de cupuaçu e queratina vegetal que recupera a maciez e a maleabilidade dos fios.",
+  "howToUse": "Após o shampoo, aplique mecha a mecha, deixe agir por 5 minutos e enxágue bem.",
+  "ingredients": "Aqua, Cetearyl Alcohol, Theobroma Grandiflorum Seed Butter, Hydrolyzed Vegetable Protein, Behentrimonium Chloride.",
+  "images": [
+    {
+      "src": "uploads/exemplo-mascara-1.webp",
+      "alt": "Máscara Capilar Intensiva — foto principal"
+    },
+    {
+      "src": "uploads/exemplo-mascara-2.webp",
+      "alt": "Máscara Capilar Intensiva — composição com outros produtos"
+    }
+  ],
+  "variants": [],
+  "stock": "soldout",
+  "isNew": false,
+  "featured": false,
+  "hidden": false,
+  "date": "2026-07-11T10:00:00.000Z",
+  "sku": ""
+}

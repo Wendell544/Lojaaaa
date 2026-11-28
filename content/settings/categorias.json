@@ -1,0 +1,106 @@
+{
+  "items": [
+    {
+      "slug": "maquiagem",
+      "name": "Maquiagem",
+      "description": "Texturas que realçam sem esconder.",
+      "image": "uploads/exemplo-cat-maquiagem.webp",
+      "subcategories": [
+        {
+          "name": "Lábios"
+        },
+        {
+          "name": "Rosto"
+        },
+        {
+          "name": "Unhas"
+        },
+        {
+          "name": "Pincéis"
+        }
+      ]
+    },
+    {
+      "slug": "skincare",
+      "name": "Skincare",
+      "description": "Rituais de cuidado para uma pele luminosa.",
+      "image": "uploads/exemplo-cat-skincare.webp",
+      "subcategories": [
+        {
+          "name": "Séruns"
+        },
+        {
+          "name": "Hidratantes"
+        },
+        {
+          "name": "Limpeza"
+        },
+        {
+          "name": "Tônicos"
+        }
+      ]
+    },
+    {
+      "slug": "perfumes",
+      "name": "Perfumes",
+      "description": "Assinaturas olfativas delicadas e marcantes.",
+      "image": "uploads/exemplo-cat-perfumes.webp",
+      "subcategories": [
+        {
+          "name": "Eau de Parfum"
+        },
+        {
+          "name": "Body Splash"
+        }
+      ]
+    },
+    {
+      "slug": "cabelos",
+      "name": "Cabelos",
+      "description": "Tratamento e brilho da raiz às pontas.",
+      "image": "uploads/exemplo-cat-cabelos.webp",
+      "subcategories": [
+        {
+          "name": "Shampoos"
+        },
+        {
+          "name": "Tratamentos"
+        }
+      ]
+    },
+    {
+      "slug": "acessorios",
+      "name": "Acessórios",
+      "description": "Detalhes que acompanham a sua rotina.",
+      "image": "uploads/exemplo-cat-acessorios.webp",
+      "subcategories": [
+        {
+          "name": "Nécessaires"
+        },
+        {
+          "name": "Pentes"
+        },
+        {
+          "name": "Óculos"
+        }
+      ]
+    },
+    {
+      "slug": "bijuterias",
+      "name": "Bijuterias",
+      "description": "Peças delicadas para usar todos os dias.",
+      "image": "uploads/exemplo-cat-bijuterias.webp",
+      "subcategories": [
+        {
+          "name": "Brincos"
+        },
+        {
+          "name": "Colares"
+        },
+        {
+          "name": "Anéis"
+        }
+      ]
+    }
+  ]
+}

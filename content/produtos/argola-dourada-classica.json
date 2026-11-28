@@ -1,0 +1,45 @@
+{
+  "name": "Argola Dourada Clássica",
+  "category": "bijuterias",
+  "subcategory": "Brincos",
+  "price": 99.9,
+  "salePrice": null,
+  "short": "A argola que combina com tudo, banhada a ouro 18k.",
+  "description": "Argola lisa e leve, **banhada a ouro 18k** com verniz protetor. Hipoalergênica, livre de níquel.",
+  "howToUse": "Evite contato com perfumes, cremes e água do mar. Guarde separada das outras peças.",
+  "ingredients": "Latão banhado a ouro 18k com verniz protetor. Livre de níquel.",
+  "images": [
+    {
+      "src": "uploads/exemplo-argola-1.webp",
+      "alt": "Argola Dourada Clássica — foto principal"
+    },
+    {
+      "src": "uploads/exemplo-argola-2.webp",
+      "alt": "Argola Dourada Clássica — composição com outros produtos"
+    }
+  ],
+  "variants": [
+    {
+      "name": "Tamanho",
+      "options": [
+        {
+          "label": "P · 2 cm",
+          "price": 79.9
+        },
+        {
+          "label": "M · 3 cm"
+        },
+        {
+          "label": "G · 4 cm",
+          "price": 119.9
+        }
+      ]
+    }
+  ],
+  "stock": "available",
+  "isNew": true,
+  "featured": true,
+  "hidden": false,
+  "date": "2026-11-22T10:00:00.000Z",
+  "sku": ""
+}

@@ -1,0 +1,37 @@
+{
+  "name": "Body Splash Algodão",
+  "category": "perfumes",
+  "subcategory": "Body Splash",
+  "price": 79.9,
+  "salePrice": null,
+  "short": "Cheirinho de roupa limpa para usar a qualquer hora do dia.",
+  "description": "Fragrância leve com notas de flor de algodão, lírio e almíscar. Hidrata e perfuma suavemente.",
+  "howToUse": "Borrife pelo corpo após o banho, sempre que quiser se refrescar.",
+  "ingredients": "Aqua, Alcohol Denat., Parfum, Glycerin, Polysorbate 20.",
+  "images": [
+    {
+      "src": "uploads/exemplo-splash-1.webp",
+      "alt": "Body Splash Algodão — foto principal"
+    },
+    {
+      "src": "uploads/exemplo-splash-2.webp",
+      "alt": "Body Splash Algodão — composição com outros produtos"
+    }
+  ],
+  "variants": [
+    {
+      "name": "Tamanho",
+      "options": [
+        {
+          "label": "200 ml"
+        }
+      ]
+    }
+  ],
+  "stock": "available",
+  "isNew": false,
+  "featured": false,
+  "hidden": false,
+  "date": "2026-05-03T10:00:00.000Z",
+  "sku": ""
+}

@@ -1,0 +1,47 @@
+{
+  "name": "Anel Solitário Zircônia",
+  "category": "bijuterias",
+  "subcategory": "Anéis",
+  "price": 89.9,
+  "salePrice": null,
+  "short": "Zircônia de lapidação octogonal em aro fino.",
+  "description": "Um clássico delicado, com zircônia de **alto brilho** cravejada à mão. Banho de ouro 18k ou ródio.",
+  "howToUse": "Retire para lavar as mãos e dormir. Guarde em local seco.",
+  "ingredients": "Latão com banho de ouro 18k ou ródio, zircônia cravejada.",
+  "images": [
+    {
+      "src": "uploads/exemplo-anel-1.webp",
+      "alt": "Anel Solitário Zircônia — foto principal"
+    },
+    {
+      "src": "uploads/exemplo-anel-2.webp",
+      "alt": "Anel Solitário Zircônia — composição com outros produtos"
+    }
+  ],
+  "variants": [
+    {
+      "name": "Aro",
+      "options": [
+        {
+          "label": "14"
+        },
+        {
+          "label": "16"
+        },
+        {
+          "label": "18"
+        },
+        {
+          "label": "20",
+          "soldOut": true
+        }
+      ]
+    }
+  ],
+  "stock": "available",
+  "isNew": false,
+  "featured": false,
+  "hidden": false,
+  "date": "2026-09-15T10:00:00.000Z",
+  "sku": ""
+}

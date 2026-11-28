@@ -1,0 +1,40 @@
+{
+  "name": "Colar de Pérolas Delicado",
+  "category": "bijuterias",
+  "subcategory": "Colares",
+  "price": 159.9,
+  "salePrice": null,
+  "short": "Pérolas de água doce com fecho banhado a ouro.",
+  "description": "Fio de **pérolas naturais de água doce**, cada uma com formato e brilho únicos. Fecho e extensor banhados a ouro 18k.",
+  "howToUse": "Coloque o colar por último, depois do perfume e dos cremes. Limpe com flanela macia.",
+  "ingredients": "Pérolas de água doce, fio de seda, fecho em latão banhado a ouro 18k.",
+  "images": [
+    {
+      "src": "uploads/exemplo-perolas-1.webp",
+      "alt": "Colar de Pérolas Delicado — foto principal"
+    },
+    {
+      "src": "uploads/exemplo-perolas-2.webp",
+      "alt": "Colar de Pérolas Delicado — composição com outros produtos"
+    }
+  ],
+  "variants": [
+    {
+      "name": "Comprimento",
+      "options": [
+        {
+          "label": "40 cm"
+        },
+        {
+          "label": "45 cm"
+        }
+      ]
+    }
+  ],
+  "stock": "available",
+  "isNew": false,
+  "featured": true,
+  "hidden": false,
+  "date": "2026-10-05T10:00:00.000Z",
+  "sku": ""
+}

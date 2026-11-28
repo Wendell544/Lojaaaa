@@ -1,0 +1,46 @@
+{
+  "name": "Pó Compacto Seda",
+  "category": "maquiagem",
+  "subcategory": "Rosto",
+  "price": 119.9,
+  "salePrice": null,
+  "short": "Acabamento acetinado que suaviza a textura da pele sem pesar.",
+  "description": "Pó ultrafino com partículas de seda que controlam a oleosidade e deixam a pele com aspecto natural e iluminado. Estojo metálico com espelho.",
+  "howToUse": "Com a esponja ou um pincel macio, aplique em movimentos leves, dando batidinhas na zona T e onde desejar mais acabamento.",
+  "ingredients": "Talc, Mica, Silk Powder, Zinc Stearate, Dimethicone, Caprylyl Glycol, Iron Oxides.",
+  "images": [
+    {
+      "src": "uploads/exemplo-po-1.webp",
+      "alt": "Pó Compacto Seda — foto principal"
+    },
+    {
+      "src": "uploads/exemplo-po-2.webp",
+      "alt": "Pó Compacto Seda — composição com outros produtos"
+    }
+  ],
+  "variants": [
+    {
+      "name": "Tom",
+      "options": [
+        {
+          "label": "01 Claro",
+          "color": "#EBCDB8"
+        },
+        {
+          "label": "02 Médio",
+          "color": "#D6AE92"
+        },
+        {
+          "label": "03 Dourado",
+          "color": "#B88A68"
+        }
+      ]
+    }
+  ],
+  "stock": "soldout",
+  "isNew": false,
+  "featured": false,
+  "hidden": false,
+  "date": "2026-08-14T10:00:00.000Z",
+  "sku": ""
+}

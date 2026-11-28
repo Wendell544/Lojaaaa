@@ -1,0 +1,59 @@
+{
+  "name": "Nécessaire de Linho",
+  "category": "acessorios",
+  "subcategory": "Nécessaires",
+  "price": 139.9,
+  "salePrice": null,
+  "short": "Linho lavado com forro impermeável e zíper dourado.",
+  "description": "Feita à mão em **linho natural**, com forro impermeável fácil de limpar. Comporta a rotina completa de skincare e maquiagem.",
+  "howToUse": "Limpe o forro com pano úmido. A parte externa pode ser lavada à mão, com sabão neutro.",
+  "ingredients": "Externo: 100% linho. Forro: poliéster com revestimento impermeável. Zíper metálico dourado.",
+  "images": [
+    {
+      "src": "uploads/exemplo-necessaire-1.webp",
+      "alt": "Nécessaire de Linho — foto principal"
+    },
+    {
+      "src": "uploads/exemplo-necessaire-2.webp",
+      "alt": "Nécessaire de Linho — composição com outros produtos"
+    }
+  ],
+  "variants": [
+    {
+      "name": "Cor",
+      "options": [
+        {
+          "label": "Areia",
+          "color": "#D8C6B5"
+        },
+        {
+          "label": "Rosé",
+          "color": "#DCBCAE"
+        },
+        {
+          "label": "Grafite",
+          "color": "#4A4644",
+          "soldOut": true
+        }
+      ]
+    },
+    {
+      "name": "Tamanho",
+      "options": [
+        {
+          "label": "P"
+        },
+        {
+          "label": "M",
+          "price": 159.9
+        }
+      ]
+    }
+  ],
+  "stock": "available",
+  "isNew": false,
+  "featured": false,
+  "hidden": false,
+  "date": "2026-10-30T10:00:00.000Z",
+  "sku": ""
+}

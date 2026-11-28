@@ -1,0 +1,28 @@
+{
+  "name": "Óleo Capilar Reparador",
+  "category": "cabelos",
+  "subcategory": "Tratamentos",
+  "price": 98.9,
+  "salePrice": null,
+  "short": "Sela as pontas e devolve o brilho sem pesar.",
+  "description": "Blend de óleos de **argan, camélia e jojoba**. Protege contra o calor do secador e controla o frizz.",
+  "howToUse": "Aplique 2 a 3 gotas nas pontas, com os cabelos úmidos ou secos. Evite a raiz.",
+  "ingredients": "Argania Spinosa Kernel Oil, Camellia Japonica Seed Oil, Simmondsia Chinensis Seed Oil, Tocopherol, Parfum.",
+  "images": [
+    {
+      "src": "uploads/exemplo-oleo-1.webp",
+      "alt": "Óleo Capilar Reparador — foto principal"
+    },
+    {
+      "src": "uploads/exemplo-oleo-2.webp",
+      "alt": "Óleo Capilar Reparador — composição com outros produtos"
+    }
+  ],
+  "variants": [],
+  "stock": "available",
+  "isNew": true,
+  "featured": false,
+  "hidden": false,
+  "date": "2026-11-18T10:00:00.000Z",
+  "sku": ""
+}

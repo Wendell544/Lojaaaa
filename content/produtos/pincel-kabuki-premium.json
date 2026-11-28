@@ -1,0 +1,28 @@
+{
+  "name": "Pincel Kabuki Premium",
+  "category": "maquiagem",
+  "subcategory": "Pincéis",
+  "price": 89.9,
+  "salePrice": null,
+  "short": "Cerdas sintéticas densas e macias para base, pó e blush.",
+  "description": "Cerdas sintéticas **veganas**, cortadas em formato arredondado para esfumar sem marcas. Cabo emborrachado e virola dourada.",
+  "howToUse": "Use em movimentos circulares para produtos em pó ou em batidinhas para bases líquidas. Lave semanalmente com sabonete neutro.",
+  "ingredients": "Cerdas de fibra sintética (taklon), virola de alumínio, cabo de madeira com acabamento soft touch.",
+  "images": [
+    {
+      "src": "uploads/exemplo-pincel-1.webp",
+      "alt": "Pincel Kabuki Premium — foto principal"
+    },
+    {
+      "src": "uploads/exemplo-pincel-2.webp",
+      "alt": "Pincel Kabuki Premium — composição com outros produtos"
+    }
+  ],
+  "variants": [],
+  "stock": "available",
+  "isNew": false,
+  "featured": false,
+  "hidden": false,
+  "date": "2026-07-30T10:00:00.000Z",
+  "sku": ""
+}

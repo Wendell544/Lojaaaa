@@ -1,0 +1,111 @@
+{
+  "hero": {
+    "eyebrow": "Nova coleção",
+    "title": "Beleza em sua forma mais pura",
+    "subtitle": "Cosméticos e acessórios escolhidos um a um, para rituais simples, sensoriais e elegantes.",
+    "ctaLabel": "Explorar coleção",
+    "ctaLink": "/categorias",
+    "image": "uploads/exemplo-abertura.webp",
+    "imageAlt": "Perfume, creme e batom sobre um pedestal claro, em tons nude",
+    "video": ""
+  },
+  "newArrivals": {
+    "title": "Novidades",
+    "subtitle": "Acabaram de chegar à nossa vitrine."
+  },
+  "categories": {
+    "title": "Categorias",
+    "subtitle": "Explore por ritual de beleza."
+  },
+  "highlights": {
+    "title": "Destaques",
+    "subtitle": "Escolhidos pela nossa curadoria",
+    "items": [
+      {
+        "product": "eau-de-parfum-ambre-nu",
+        "title": "Um âmbar para chamar de seu",
+        "text": "Quente, luminoso e sofisticado: a fragrância que se revela aos poucos e permanece na memória."
+      },
+      {
+        "product": "serum-vitamina-c",
+        "title": "Luz que vem da pele",
+        "text": "Vitamina C estabilizada em uma textura aquosa que absorve em segundos. O primeiro passo da manhã."
+      },
+      {
+        "product": "colar-de-perolas-delicado",
+        "title": "Pérolas para todos os dias",
+        "text": "Cada pérola tem formato e brilho únicos. Uma peça clássica que acompanha do café ao jantar."
+      }
+    ]
+  },
+  "brand": {
+    "quote": "Acreditamos em uma beleza leve, consciente e feita de escolhas cuidadosas.",
+    "values": [
+      {
+        "icon": "coelho",
+        "title": "Cruelty-free",
+        "text": "Trabalhamos apenas com marcas que não testam em animais."
+      },
+      {
+        "icon": "lupa",
+        "title": "Curadoria",
+        "text": "Cada produto é testado e aprovado pela nossa equipe antes de chegar à vitrine."
+      },
+      {
+        "icon": "diamante",
+        "title": "Qualidade",
+        "text": "Fórmulas seguras e materiais de procedência, com atendimento próximo."
+      }
+    ]
+  },
+  "testimonials": {
+    "title": "Quem usa, conta",
+    "items": [
+      {
+        "name": "Mariana A.",
+        "city": "São Paulo, SP",
+        "text": "Atendimento impecável pelo WhatsApp e o sérum de vitamina C mudou a minha pele. Virei cliente fiel."
+      },
+      {
+        "name": "Juliana R.",
+        "city": "Campinas, SP",
+        "text": "Comprei as argolas para presentear e a embalagem é linda. Chegaram rapidinho e são levíssimas."
+      },
+      {
+        "name": "Camila S.",
+        "city": "Santos, SP",
+        "text": "O perfume Ambre Nu é o meu preferido. Recebo elogios todos os dias, a fixação é incrível."
+      }
+    ]
+  },
+  "instagram": {
+    "title": "Siga a gente no Instagram",
+    "subtitle": "Lançamentos, inspirações e bastidores da curadoria.",
+    "images": [
+      {
+        "image": "uploads/exemplo-fleur-2.webp",
+        "alt": "Perfume rosé em frasco redondo"
+      },
+      {
+        "image": "uploads/exemplo-argola-2.webp",
+        "alt": "Argolas douradas sobre prato de cerâmica"
+      },
+      {
+        "image": "uploads/exemplo-creme-2.webp",
+        "alt": "Creme hidratante e sérum"
+      },
+      {
+        "image": "uploads/exemplo-batom-2.webp",
+        "alt": "Batons em tons terrosos"
+      },
+      {
+        "image": "uploads/exemplo-perolas-2.webp",
+        "alt": "Colar de pérolas sobre prato claro"
+      },
+      {
+        "image": "uploads/exemplo-serum-2.webp",
+        "alt": "Frascos de sérum com conta-gotas"
+      }
+    ]
+  }
+}

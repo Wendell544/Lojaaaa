@@ -1,0 +1,41 @@
+{
+  "name": "Sérum Vitamina C 10%",
+  "category": "skincare",
+  "subcategory": "Séruns",
+  "price": 149.9,
+  "salePrice": null,
+  "short": "Luminosidade e uniformidade do tom em uma textura leve que absorve rápido.",
+  "description": "Concentrado de **vitamina C estabilizada** com ácido ferúlico e vitamina E. Ajuda a uniformizar o tom, devolve o viço e protege a pele contra os radicais livres.\n\nTextura aquosa, sem perfume, ideal para todos os tipos de pele.",
+  "howToUse": "Pela manhã, aplique 3 a 4 gotas no rosto limpo e seco, antes do hidratante. Finalize sempre com protetor solar.",
+  "ingredients": "Aqua, Ascorbic Acid 10%, Propanediol, Ferulic Acid, Tocopherol, Sodium Hyaluronate, Panthenol.",
+  "images": [
+    {
+      "src": "uploads/exemplo-serum-1.webp",
+      "alt": "Sérum Vitamina C 10% — foto principal"
+    },
+    {
+      "src": "uploads/exemplo-serum-2.webp",
+      "alt": "Sérum Vitamina C 10% — composição com outros produtos"
+    }
+  ],
+  "variants": [
+    {
+      "name": "Tamanho",
+      "options": [
+        {
+          "label": "15 ml",
+          "price": 99.9
+        },
+        {
+          "label": "30 ml"
+        }
+      ]
+    }
+  ],
+  "stock": "available",
+  "isNew": true,
+  "featured": true,
+  "hidden": false,
+  "date": "2026-11-24T10:00:00.000Z",
+  "sku": ""
+}

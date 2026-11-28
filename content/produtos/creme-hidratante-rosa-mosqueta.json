@@ -1,0 +1,28 @@
+{
+  "name": "Creme Hidratante Rosa Mosqueta",
+  "category": "skincare",
+  "subcategory": "Hidratantes",
+  "price": 129.9,
+  "salePrice": 109.9,
+  "short": "Nutrição profunda com óleo de rosa mosqueta e ceramidas.",
+  "description": "Creme de textura amanteigada que recupera a barreira da pele e devolve maciez imediata. O **óleo de rosa mosqueta** ajuda a suavizar marcas e linhas finas.",
+  "howToUse": "Aplique à noite, após o sérum, massageando suavemente com movimentos ascendentes. Pode ser usado também durante o dia em peles secas.",
+  "ingredients": "Aqua, Rosa Canina Fruit Oil, Ceramide NP, Glycerin, Butyrospermum Parkii Butter, Squalane, Niacinamide.",
+  "images": [
+    {
+      "src": "uploads/exemplo-creme-1.webp",
+      "alt": "Creme Hidratante Rosa Mosqueta — foto principal"
+    },
+    {
+      "src": "uploads/exemplo-creme-2.webp",
+      "alt": "Creme Hidratante Rosa Mosqueta — composição com outros produtos"
+    }
+  ],
+  "variants": [],
+  "stock": "available",
+  "isNew": false,
+  "featured": true,
+  "hidden": false,
+  "date": "2026-10-18T10:00:00.000Z",
+  "sku": ""
+}

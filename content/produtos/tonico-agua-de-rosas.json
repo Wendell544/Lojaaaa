@@ -1,0 +1,28 @@
+{
+  "name": "Tônico Água de Rosas",
+  "category": "skincare",
+  "subcategory": "Tônicos",
+  "price": 59.9,
+  "salePrice": null,
+  "short": "Refresca, equilibra e prepara a pele para os próximos passos.",
+  "description": "Hidrolato de rosas damascenas com niacinamida. Sem álcool, refresca e ajuda a reduzir a vermelhidão.",
+  "howToUse": "Aplique com um disco de algodão ou diretamente nas mãos, após a limpeza.",
+  "ingredients": "Rosa Damascena Flower Water, Glycerin, Niacinamide, Panthenol, Sodium PCA.",
+  "images": [
+    {
+      "src": "uploads/exemplo-tonico-1.webp",
+      "alt": "Tônico Água de Rosas — foto principal"
+    },
+    {
+      "src": "uploads/exemplo-tonico-2.webp",
+      "alt": "Tônico Água de Rosas — composição com outros produtos"
+    }
+  ],
+  "variants": [],
+  "stock": "available",
+  "isNew": false,
+  "featured": false,
+  "hidden": false,
+  "date": "2026-06-21T10:00:00.000Z",
+  "sku": ""
+}

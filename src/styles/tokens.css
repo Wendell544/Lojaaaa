@@ -1,0 +1,43 @@
+/*
+ * Identidade visual centralizada. Mude aqui e o site inteiro acompanha.
+ * Cada variável vira classe do Tailwind (ex.: --color-ink → text-ink, bg-ink, border-ink)
+ * e também pode ser usada como CSS puro: var(--color-ink).
+ */
+@theme {
+  /* Paleta — nada de cores fortes */
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-ivory: #faf8f5; /* fundo off-white */
+  --color-ink: #1f1f1f; /* texto grafite */
+  --color-nude: #c9a99a; /* detalhe nude/rosé (linhas, selos, destaques) */
+  --color-stone: #8a8580; /* cinza suave: títulos grandes, ícones e linhas */
+  --color-stone-ink: #6e6964; /* cinza suave para textos pequenos (contraste AA 5,1:1) */
+  --color-sand: #f3eee9; /* superfícies um tom abaixo do fundo */
+  --color-blush: #efe4de; /* rosé bem claro para faixas */
+  --color-line: #e4ddd6; /* bordas e divisórias */
+
+  /* Tipografia */
+  --font-serif: 'Cormorant Garamond', 'Cormorant', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Jost Variable', 'Jost', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --tracking-title: 0.025em; /* títulos com letras um pouco mais espaçadas */
+  --tracking-label: 0.22em; /* rótulos em caixa alta */
+
+  /* Movimento */
+  --ease-elegant: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-reveal: 500ms;
+
+  /* Cantos levemente arredondados (2–4px) */
+  --radius-soft: 3px;
+
+  /* Pontos de quebra: 640, 768, 1024 e 1280 (padrão do Tailwind, aqui explícitos) */
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
+
+  /* Altura do cabeçalho fixo */
+  --spacing-header: 4rem;
+}

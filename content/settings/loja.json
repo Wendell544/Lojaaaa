@@ -1,0 +1,52 @@
+{
+  "name": "Nuance",
+  "tagline": "Cosméticos & Acessórios",
+  "logo": "",
+  "whatsapp": "5511999999999",
+  "whatsappMessage": "Olá! Vi no site e tenho interesse em: {produto}{variacao} — {preco}. {link}",
+  "whatsappSoldOutMessage": "Olá! Vi no site que {produto}{variacao} está esgotado. Pode me avisar quando chegar? {link}",
+  "whatsappGeneralMessage": "Olá! Vim pelo site e gostaria de atendimento.",
+  "email": "contato@exemplo.com",
+  "phone": "(11) 99999-9999",
+  "address": {
+    "street": "Rua das Flores, 123 — Loja 2",
+    "district": "Jardins",
+    "city": "São Paulo",
+    "state": "SP",
+    "zip": "01400-000"
+  },
+  "mapQuery": "",
+  "hours": [
+    {
+      "days": "Segunda a sexta",
+      "time": "10h às 19h"
+    },
+    {
+      "days": "Sábado",
+      "time": "10h às 16h"
+    },
+    {
+      "days": "Domingos e feriados",
+      "time": "Fechado"
+    }
+  ],
+  "social": {
+    "instagram": "https://www.instagram.com/",
+    "instagramHandle": "@nuance",
+    "tiktok": "",
+    "facebook": "",
+    "pinterest": "",
+    "youtube": ""
+  },
+  "footer": {
+    "about": "Curadoria de cosméticos e acessórios com atendimento próximo e personalizado. Compre com a gente pelo WhatsApp.",
+    "note": "Preços e disponibilidade sujeitos a alteração. As vendas são finalizadas pelo WhatsApp.",
+    "copyright": "© {ano} Nuance. Todos os direitos reservados."
+  },
+  "seo": {
+    "title": "Nuance · Cosméticos & Acessórios",
+    "description": "Vitrine de cosméticos e acessórios com curadoria: maquiagem, skincare, perfumes, cabelos, acessórios e bijuterias. Atendimento e compra pelo WhatsApp.",
+    "image": "uploads/exemplo-abertura.webp"
+  },
+  "formEndpoint": ""
+}

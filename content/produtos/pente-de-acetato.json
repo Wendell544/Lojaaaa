@@ -1,0 +1,42 @@
+{
+  "name": "Pente de Acetato",
+  "category": "acessorios",
+  "subcategory": "Pentes",
+  "price": 49.9,
+  "salePrice": null,
+  "short": "Acetato polido à mão, que desembaraça sem quebrar os fios.",
+  "description": "Dentes largos e arredondados, que deslizam pelos fios sem eletricidade estática. Acabamento polido à mão.",
+  "howToUse": "Use nos cabelos úmidos ou secos, começando pelas pontas.",
+  "ingredients": "Acetato de celulose.",
+  "images": [
+    {
+      "src": "uploads/exemplo-pente-1.webp",
+      "alt": "Pente de Acetato — foto principal"
+    },
+    {
+      "src": "uploads/exemplo-pente-2.webp",
+      "alt": "Pente de Acetato — composição com outros produtos"
+    }
+  ],
+  "variants": [
+    {
+      "name": "Acabamento",
+      "options": [
+        {
+          "label": "Tartaruga",
+          "color": "#8A5428"
+        },
+        {
+          "label": "Marfim",
+          "color": "#E2CFB4"
+        }
+      ]
+    }
+  ],
+  "stock": "available",
+  "isNew": false,
+  "featured": false,
+  "hidden": false,
+  "date": "2026-08-22T10:00:00.000Z",
+  "sku": ""
+}

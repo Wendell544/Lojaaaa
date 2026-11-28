@@ -1,0 +1,46 @@
+{
+  "name": "Esmalte Nude Chic",
+  "category": "maquiagem",
+  "subcategory": "Unhas",
+  "price": 29.9,
+  "salePrice": null,
+  "short": "Brilho de gel sem cabine, em tons nude atemporais.",
+  "description": "Fórmula **5-free** com efeito gel e secagem rápida. O pincel largo e arredondado garante uma aplicação uniforme em duas camadas.",
+  "howToUse": "Aplique sobre a base, em duas camadas finas, aguardando 2 minutos entre elas. Finalize com o top coat para maior durabilidade.",
+  "ingredients": "Butyl Acetate, Ethyl Acetate, Nitrocellulose, Acetyl Tributyl Citrate, Isopropyl Alcohol, Stearalkonium Bentonite, Mica.",
+  "images": [
+    {
+      "src": "uploads/exemplo-esmalte-1.webp",
+      "alt": "Esmalte Nude Chic — foto principal"
+    },
+    {
+      "src": "uploads/exemplo-esmalte-2.webp",
+      "alt": "Esmalte Nude Chic — composição com outros produtos"
+    }
+  ],
+  "variants": [
+    {
+      "name": "Cor",
+      "options": [
+        {
+          "label": "Nude Chic",
+          "color": "#D2A395"
+        },
+        {
+          "label": "Rosé Seco",
+          "color": "#C48D80"
+        },
+        {
+          "label": "Porcelana",
+          "color": "#E6CBBF"
+        }
+      ]
+    }
+  ],
+  "stock": "available",
+  "isNew": false,
+  "featured": false,
+  "hidden": false,
+  "date": "2026-10-02T10:00:00.000Z",
+  "sku": ""
+}

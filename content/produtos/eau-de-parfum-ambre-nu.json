@@ -1,0 +1,41 @@
+{
+  "name": "Eau de Parfum Ambre Nu",
+  "category": "perfumes",
+  "subcategory": "Eau de Parfum",
+  "price": 289.9,
+  "salePrice": null,
+  "short": "Âmbar quente, baunilha e um toque de pimenta rosa. Envolvente e sofisticado.",
+  "description": "Um âmbar luminoso que se revela aos poucos. A saída de **pimenta rosa** e bergamota dá lugar a um coração de íris e termina em baunilha e madeiras claras.\n\nFixação prolongada e projeção moderada — elegante do dia à noite.",
+  "howToUse": "Borrife a cerca de 15 cm da pele, nos pontos de pulsação: pulsos, pescoço e atrás das orelhas. Evite esfregar.",
+  "ingredients": "Alcohol Denat., Parfum, Aqua, Benzyl Salicylate, Coumarin, Limonene, Linalool.",
+  "images": [
+    {
+      "src": "uploads/exemplo-ambre-1.webp",
+      "alt": "Eau de Parfum Ambre Nu — foto principal"
+    },
+    {
+      "src": "uploads/exemplo-ambre-2.webp",
+      "alt": "Eau de Parfum Ambre Nu — composição com outros produtos"
+    }
+  ],
+  "variants": [
+    {
+      "name": "Tamanho",
+      "options": [
+        {
+          "label": "50 ml"
+        },
+        {
+          "label": "100 ml",
+          "price": 419.9
+        }
+      ]
+    }
+  ],
+  "stock": "available",
+  "isNew": true,
+  "featured": true,
+  "hidden": false,
+  "date": "2026-11-26T10:00:00.000Z",
+  "sku": ""
+}

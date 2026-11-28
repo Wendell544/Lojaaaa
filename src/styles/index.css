@@ -1,0 +1,432 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+/* Fontes hospedadas no próprio site (sem depender do Google Fonts) */
+@import '@fontsource/cormorant-garamond/latin-300.css';
+@import '@fontsource/cormorant-garamond/latin-400.css';
+@import '@fontsource/cormorant-garamond/latin-500.css';
+@import '@fontsource/cormorant-garamond/latin-400-italic.css';
+@import '@fontsource-variable/jost/wght.css';
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    scroll-padding-top: calc(var(--spacing-header) + 1rem);
+  }
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-weight: 380;
+    line-height: 1.65;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: var(--tracking-title);
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+  ::selection {
+    background: var(--color-blush);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 1.5px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+  img {
+    color: transparent; /* esconde o texto alternativo enquanto carrega */
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+/* ---------- Utilitários da identidade ---------- */
+
+/* Container da grade de 12 colunas */
+@utility container-site {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 3rem;
+  }
+}
+
+@utility grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 1rem;
+  @media (width >= 48rem) {
+    column-gap: 1.5rem;
+  }
+  @media (width >= 64rem) {
+    column-gap: 2rem;
+  }
+}
+
+/* Espaçamento vertical das seções: 64px no celular, 96–160px no computador */
+@utility section-y {
+  padding-block: 4rem;
+  @media (width >= 48rem) {
+    padding-block: 6rem;
+  }
+  @media (width >= 64rem) {
+    padding-block: 8rem;
+  }
+  @media (width >= 80rem) {
+    padding-block: 10rem;
+  }
+}
+
+/* Rótulo curto em caixa alta */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+@utility title-xl {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(2.75rem, 1.6rem + 4.6vw, 6rem);
+  line-height: 1.02;
+  letter-spacing: 0.02em;
+}
+
+@utility title-lg {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(2.25rem, 1.6rem + 2.6vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: var(--tracking-title);
+}
+
+@utility title-md {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 1.4rem + 1.3vw, 2.625rem);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-title);
+}
+
+@utility prose-loja {
+  font-size: 0.975rem;
+  line-height: 1.8;
+  & p + p,
+  & ul,
+  & ol,
+  & h2,
+  & h3 {
+    margin-top: 1em;
+  }
+  & h2,
+  & h3 {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    line-height: 1.2;
+    margin-top: 1.6em;
+  }
+  & ul {
+    list-style: none;
+    padding: 0;
+  }
+  & ul li {
+    position: relative;
+    padding-left: 1.25em;
+  }
+  & ul li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.8em;
+    width: 0.5em;
+    height: 1px;
+    background: var(--color-nude);
+  }
+  & ol {
+    list-style: decimal;
+    padding-left: 1.25em;
+  }
+  & strong {
+    font-weight: 500;
+  }
+  & a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--color-nude);
+  }
+}
+
+/* Link com linha sublinhada animada */
+@utility link-line {
+  position: relative;
+  display: inline-block;
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -3px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 450ms var(--ease-elegant);
+  }
+  &:hover::after,
+  &:focus-visible::after,
+  &[aria-current='page']::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+/* Versão que começa sublinhada e "corre" ao passar o mouse */
+@utility link-cta {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 4px;
+  background-image: linear-gradient(currentColor, currentColor), linear-gradient(var(--color-nude), var(--color-nude));
+  background-size:
+    0% 1px,
+    100% 1px;
+  background-position:
+    0 100%,
+    0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 500ms var(--ease-elegant);
+  &:hover,
+  &:focus-visible {
+    background-size:
+      100% 1px,
+      100% 1px;
+  }
+}
+
+/* Zoom leve na foto ao passar o mouse (aplicar no elemento pai com .group) */
+@utility photo-zoom {
+  transition: transform 900ms var(--ease-elegant);
+  @media (hover: hover) {
+    :where(.group):hover & {
+      transform: scale(1.045);
+    }
+  }
+}
+
+/* ---------- Componentes ---------- */
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 3rem;
+    padding: 0.875rem 2rem;
+    border-radius: var(--radius-soft);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition:
+      background-color 300ms var(--ease-elegant),
+      color 300ms var(--ease-elegant),
+      border-color 300ms var(--ease-elegant);
+  }
+  .btn-primary {
+    background: var(--color-ink);
+    color: var(--color-ivory);
+    border: 1px solid var(--color-ink);
+  }
+  .btn-primary:hover {
+    background: #3a3836;
+    border-color: #3a3836;
+  }
+  .btn-outline {
+    border: 1px solid currentColor;
+    background: transparent;
+  }
+  .btn-outline:hover {
+    background: var(--color-ink);
+    color: var(--color-ivory);
+    border-color: var(--color-ink);
+  }
+  .btn-light {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    border: 1px solid var(--color-ivory);
+  }
+  .btn-light:hover {
+    background: transparent;
+    color: var(--color-ivory);
+  }
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    border-radius: 999px;
+    transition: background-color 250ms var(--ease-elegant);
+  }
+  .icon-btn:hover {
+    background: color-mix(in srgb, var(--color-ink) 5%, transparent);
+  }
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.75rem 0;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--color-line);
+    border-radius: 0;
+    font-size: 1rem;
+    color: var(--color-ink);
+    transition: border-color 250ms var(--ease-elegant);
+  }
+  .field:focus {
+    outline: none;
+    border-bottom-color: var(--color-ink);
+  }
+  .field::placeholder {
+    color: var(--color-stone-ink);
+  }
+}
+
+/* ---------- Animação ao rolar a página ---------- */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity var(--duration-reveal) var(--ease-elegant),
+    transform var(--duration-reveal) var(--ease-elegant);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Rolagem horizontal sem barra visível (carrossel) */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes scroll-line {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+/* Faixa que "vaza" até a borda da tela mas começa alinhada ao container (carrossel) */
+@utility bleed-x {
+  --gutter: 1.25rem;
+  padding-inline: max(var(--gutter), calc((100vw - 1440px) / 2 + var(--gutter)));
+  scroll-padding-inline: max(var(--gutter), calc((100vw - 1440px) / 2 + var(--gutter)));
+  @media (width >= 40rem) {
+    --gutter: 2rem;
+  }
+  @media (width >= 64rem) {
+    --gutter: 3rem;
+  }
+}
+
+/* Zoom da foto do produto acompanhando o mouse */
+@media (hover: hover) and (pointer: fine) {
+  .zoom-area .zoom-img {
+    transition: transform 450ms var(--ease-elegant);
+    transform-origin: var(--zx, 50%) var(--zy, 50%);
+  }
+  .zoom-area:hover .zoom-img {
+    transform: scale(1.9);
+  }
+}
+
+/* Acordeões (descrição, modo de uso, ingredientes) */
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details[open] .accordion-icon {
+  transform: rotate(45deg);
+}
+
+/* Camadas sobrepostas (menu, busca, galeria): aparecem na hora e somem com animação */
+.layer {
+  transition:
+    opacity 500ms var(--ease-elegant),
+    transform 500ms var(--ease-elegant),
+    visibility 0s linear 500ms;
+}
+.layer.is-open {
+  transition:
+    opacity 500ms var(--ease-elegant),
+    transform 500ms var(--ease-elegant),
+    visibility 0s;
+}

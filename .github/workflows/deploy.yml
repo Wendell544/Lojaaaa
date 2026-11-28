@@ -1,0 +1,63 @@
+# Publica o site no GitHub Pages a cada alteração na branch main
+# (inclusive as feitas pelo painel /admin, que salva direto no GitHub).
+name: Publicar site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Se chegarem várias alterações seguidas, só a última é publicada
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 50 # histórico usado em "Últimas edições" do painel
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # Fotos já otimizadas em publicações anteriores não são processadas de novo
+      - uses: actions/cache@v4
+        with:
+          path: .cache/images
+          key: imagens-v2-${{ hashFiles('content/uploads/**') }}
+          restore-keys: imagens-v2-
+
+      - run: npm ci
+      - run: npm test
+
+      - name: Gerar o site
+        run: npm run build
+        env:
+          # Opcionais (Settings → Secrets and variables → Actions → Variables):
+          # SITE_URL para domínio próprio sem arquivo CNAME, BASE_PATH para forçar outro caminho.
+          SITE_URL: ${{ vars.SITE_URL }}
+          BASE_PATH: ${{ vars.BASE_PATH }}
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

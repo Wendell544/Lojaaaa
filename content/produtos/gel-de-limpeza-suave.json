@@ -1,0 +1,28 @@
+{
+  "name": "Gel de Limpeza Suave",
+  "category": "skincare",
+  "subcategory": "Limpeza",
+  "price": 69.9,
+  "salePrice": null,
+  "short": "Limpa sem repuxar, respeitando o pH natural da pele.",
+  "description": "Gel com tensoativos suaves derivados do coco e extrato de camomila. Remove impurezas e o excesso de oleosidade mantendo a pele confortável.",
+  "howToUse": "Massageie uma pequena quantidade sobre o rosto úmido por 30 segundos e enxágue com água morna. Use de manhã e à noite.",
+  "ingredients": "Aqua, Coco-Glucoside, Glycerin, Chamomilla Recutita Extract, Allantoin, Panthenol.",
+  "images": [
+    {
+      "src": "uploads/exemplo-gel-1.webp",
+      "alt": "Gel de Limpeza Suave — foto principal"
+    },
+    {
+      "src": "uploads/exemplo-gel-2.webp",
+      "alt": "Gel de Limpeza Suave — composição com outros produtos"
+    }
+  ],
+  "variants": [],
+  "stock": "available",
+  "isNew": false,
+  "featured": false,
+  "hidden": false,
+  "date": "2026-09-09T10:00:00.000Z",
+  "sku": ""
+}

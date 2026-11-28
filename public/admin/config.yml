@@ -1,0 +1,450 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  Painel administrativo (Decap CMS) — endereço: /admin
+#  Passo a passo completo no README, seção "Painel administrativo".
+# ─────────────────────────────────────────────────────────────────────────────
+
+locale: pt
+
+# ── LOGIN POR E-MAIL E SENHA (DecapBridge) ──────────────────────────────────
+# 1. Cadastre o site em decapbridge.com e copie o bloco "backend" que ele mostra.
+# 2. Substitua SEU-ID-DO-SITE abaixo pelo identificador do seu site.
+# O "repo" é preenchido sozinho na publicação pelo GitHub Actions.
+backend:
+  name: git-gateway
+  repo: SEU-USUARIO/SEU-REPOSITORIO
+  branch: main
+  identity_url: https://auth.decapbridge.com/sites/SEU-ID-DO-SITE
+  gateway_url: https://gateway.decapbridge.com
+  commit_messages:
+    create: 'Painel: criar {{collection}} “{{slug}}”'
+    update: 'Painel: atualizar {{collection}} “{{slug}}”'
+    delete: 'Painel: excluir {{collection}} “{{slug}}”'
+    uploadMedia: 'Painel: enviar foto “{{path}}”'
+    deleteMedia: 'Painel: excluir foto “{{path}}”'
+
+# ── ALTERNATIVA: login com conta do GitHub ──────────────────────────────────
+# Troque o bloco acima por este (veja "Opção B" no README):
+# backend:
+#   name: github
+#   repo: SEU-USUARIO/SEU-REPOSITORIO
+#   branch: main
+#   base_url: https://SEU-PROXY-OAUTH.workers.dev
+
+# Edição no seu computador, sem login: `npm run cms` + `npm run dev` e abra http://localhost:5173/admin/
+local_backend: true
+
+# "Publicar" grava direto no site. Para ter rascunhos e revisão, troque por: editorial_workflow
+publish_mode: simple
+
+# Fotos ficam em content/uploads. O site gera versões otimizadas (WebP em vários tamanhos) a cada publicação.
+media_folder: content/uploads
+public_folder: uploads
+
+# Toda foto enviada é convertida para WebP, comprimida e sem dados de GPS/câmera.
+media_processing:
+  enabled: true
+  format: { enabled: true, default: webp }
+  quality: 82
+  strip_metadata: true
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: '-'
+
+collections:
+  # ── Painel inicial (resumo e atalhos) ────────────────────────────────────
+  - name: painel
+    label: Painel
+    label_singular: Painel
+    description: Resumo da loja e atalhos.
+    editor: { preview: false }
+    files:
+      - name: recados
+        label: Recados da equipe
+        file: content/settings/painel.json
+        fields:
+          - { name: notes, label: Recados, widget: text, required: false, hint: 'Anotações internas que aparecem no Painel. Não aparecem no site.' }
+
+  # ── Produtos ────────────────────────────────────────────────────────────
+  - name: produtos
+    label: Produtos
+    label_singular: Produto
+    description: 'Crie, edite, duplique (menu “Publicar” → Duplicar), esconda ou exclua. A ordem de exibição fica em Loja → Ordem dos produtos.'
+    folder: content/produtos
+    format: json
+    extension: json
+    create: true
+    delete: true
+    identifier_field: name
+    slug: '{{slug}}'
+    preview_path: 'produto/{{slug}}'
+    summary: '{{name}}'
+    sortable_fields: ['name', 'date', 'price', 'category']
+    view_filters:
+      - { label: 'Esgotados', field: stock, pattern: soldout }
+      - { label: 'Escondidos', field: hidden, pattern: true }
+      - { label: 'Com selo Novo', field: isNew, pattern: true }
+      - { label: 'Com selo Destaque', field: featured, pattern: true }
+    view_groups:
+      - { label: Categoria, field: category }
+      - { label: Estoque, field: stock }
+    fields:
+      - { name: name, label: Nome do produto, widget: string }
+      - name: images
+        label: Fotos
+        widget: galeria
+        required: false
+        hint: 'Envie várias fotos de uma vez. Arraste (ou use as setas) para reordenar: a primeira é a capa. As fotos são recortadas em 4:5 e compactadas automaticamente.'
+        media_processing:
+          enabled: true
+          format: { enabled: true, default: webp }
+          quality: 82
+          strip_metadata: true
+          width: 1600
+          aspect_ratio: '4:5'
+      - { name: price, label: 'Preço (R$)', widget: number, value_type: float, min: 0, step: 0.01 }
+      - { name: salePrice, label: 'Preço promocional (R$)', widget: number, value_type: float, min: 0, step: 0.01, required: false, hint: 'Opcional. Quando preenchido, o preço normal aparece riscado.' }
+      - name: category
+        label: Categoria
+        widget: relation
+        collection: loja
+        file: categorias
+        search_fields: ['items.*.name']
+        display_fields: ['items.*.name']
+        value_field: 'items.*.slug'
+      - name: subcategory
+        label: Subcategoria
+        widget: relation
+        collection: loja
+        file: categorias
+        search_fields: ['items.*.subcategories.*.name']
+        display_fields: ['items.*.subcategories.*.name']
+        value_field: 'items.*.subcategories.*.name'
+        required: false
+        hint: 'Opcional. Usada nos filtros da página da categoria.'
+      - { name: short, label: Resumo, widget: text, required: false, hint: 'Uma ou duas frases. Aparece abaixo do preço e nos resultados do Google.' }
+      - { name: description, label: Descrição, widget: markdown, modes: [rich_text], buttons: [bold, italic, link, heading-two, bulleted-list, numbered-list], editor_components: [], required: false }
+      - { name: howToUse, label: Modo de uso, widget: markdown, modes: [rich_text], buttons: [bold, italic, bulleted-list, numbered-list], editor_components: [], required: false }
+      - { name: ingredients, label: 'Ingredientes / composição', widget: markdown, modes: [rich_text], buttons: [bold, italic], editor_components: [], required: false }
+      - name: variants
+        label: Variações (cor, tamanho...)
+        label_singular: grupo de variação
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{fields.name}}'
+        hint: 'Ex.: grupo “Cor” com as opções Rosé e Nude. Cada opção pode ter preço próprio e pode ser marcada como esgotada.'
+        fields:
+          - { name: name, label: Nome do grupo, widget: string, hint: 'Ex.: Cor, Tamanho, Volume' }
+          - name: options
+            label: Opções
+            label_singular: opção
+            widget: list
+            summary: '{{fields.label}}'
+            fields:
+              - { name: label, label: Nome da opção, widget: string, hint: 'Ex.: Rosé, 30 ml, P' }
+              - { name: color, label: 'Cor (opcional)', widget: color, required: false, hint: 'Se preenchida, a opção aparece como bolinha de cor.' }
+              - { name: price, label: 'Preço desta opção (opcional)', widget: number, value_type: float, min: 0, step: 0.01, required: false }
+              - { name: soldOut, label: Opção esgotada, widget: boolean, default: false, required: false }
+      - name: stock
+        label: Estoque
+        widget: select
+        default: available
+        options:
+          - { label: Disponível, value: available }
+          - { label: Esgotado, value: soldout }
+      - { name: isNew, label: 'Selo “Novo” (aparece em Novidades)', widget: boolean, default: true, required: false }
+      - { name: featured, label: 'Selo “Destaque”', widget: boolean, default: false, required: false }
+      - { name: hidden, label: Esconder do site, widget: boolean, default: false, required: false, hint: 'O produto continua salvo aqui, mas some da vitrine.' }
+      - { name: date, label: Data de cadastro, widget: datetime, required: false, hint: 'Usada para ordenar as novidades.' }
+      - { name: sku, label: 'Código interno (SKU)', widget: string, required: false }
+      - { name: seoTitle, label: 'Título no Google (opcional)', widget: string, required: false, hint: 'Se vazio, usa o nome do produto.' }
+      - { name: seoDescription, label: 'Descrição no Google (opcional)', widget: text, required: false, hint: 'Se vazio, usa o resumo.' }
+
+  # ── Páginas ─────────────────────────────────────────────────────────────
+  - name: paginas
+    label: Páginas
+    label_singular: Página
+    description: Página inicial, Sobre e Contato.
+    files:
+      - name: home
+        label: Página inicial
+        file: content/settings/home.json
+        fields:
+          - name: hero
+            label: Abertura (topo da página)
+            widget: object
+            fields:
+              - { name: eyebrow, label: Rótulo pequeno, widget: string, required: false, hint: 'Ex.: Nova coleção' }
+              - { name: title, label: Título, widget: string }
+              - { name: subtitle, label: Subtítulo, widget: text, required: false }
+              - { name: ctaLabel, label: Texto do botão, widget: string, required: false, default: 'Explorar coleção' }
+              - { name: ctaLink, label: Link do botão, widget: string, required: false, default: '/categorias', hint: 'Ex.: /categorias, /novidades, /categoria/maquiagem ou um endereço completo.' }
+              - name: image
+                label: Imagem (computador)
+                widget: image
+                required: false
+                hint: 'Foto horizontal. Deixe espaço livre à esquerda para o texto.'
+                media_processing: { enabled: true, format: { enabled: true, default: webp }, quality: 82, strip_metadata: true, width: 2400 }
+              - name: imageMobile
+                label: Imagem (celular, opcional)
+                widget: image
+                required: false
+                hint: 'Foto vertical. Se vazia, usa a imagem do computador.'
+                media_processing: { enabled: true, format: { enabled: true, default: webp }, quality: 82, strip_metadata: true, width: 1200, aspect_ratio: '9:16' }
+              - { name: imageAlt, label: Descrição da imagem (acessibilidade), widget: string, required: false }
+              - { name: video, label: 'Vídeo (opcional, MP4)', widget: file, required: false, hint: 'Se enviado, aparece no lugar da imagem. Use vídeos curtos e leves (até 8 MB).' , media_processing: { enabled: false } }
+              - name: textColor
+                label: Cor do texto
+                widget: select
+                default: escuro
+                options:
+                  - { label: 'Escuro (para fotos claras)', value: escuro }
+                  - { label: 'Claro (para fotos escuras)', value: claro }
+          - name: newArrivals
+            label: Novidades (carrossel)
+            widget: object
+            collapsed: true
+            fields:
+              - { name: title, label: Título, widget: string, default: Novidades }
+              - { name: subtitle, label: Subtítulo, widget: string, required: false }
+          - name: categories
+            label: Categorias
+            widget: object
+            collapsed: true
+            fields:
+              - { name: title, label: Título, widget: string, default: Categorias }
+              - { name: subtitle, label: Subtítulo, widget: string, required: false }
+          - name: highlights
+            label: Destaques (layout editorial)
+            widget: object
+            collapsed: true
+            fields:
+              - { name: title, label: Título, widget: string, default: Destaques }
+              - { name: subtitle, label: Rótulo, widget: string, required: false }
+              - name: items
+                label: Produtos em destaque
+                label_singular: destaque
+                widget: list
+                min: 3
+                max: 6
+                summary: '{{fields.product}}'
+                hint: 'Escolha de 3 a 6 produtos. Arraste para mudar a ordem.'
+                fields:
+                  - { name: product, label: Produto, widget: relation, collection: produtos, search_fields: [name], display_fields: [name], value_field: '{{slug}}' }
+                  - { name: title, label: Título editorial (opcional), widget: string, required: false, hint: 'Se vazio, usa o nome do produto.' }
+                  - { name: text, label: Texto (opcional), widget: text, required: false, hint: 'Se vazio, usa o resumo do produto.' }
+          - name: brand
+            label: Faixa de marca
+            widget: object
+            collapsed: true
+            fields:
+              - { name: quote, label: Frase da loja, widget: text, required: false }
+              - name: values
+                label: Valores
+                label_singular: valor
+                widget: list
+                max: 4
+                summary: '{{fields.title}}'
+                fields:
+                  - name: icon
+                    label: Ícone
+                    widget: select
+                    default: estrela
+                    options:
+                      - { label: Coelho (cruelty-free), value: coelho }
+                      - { label: Lupa (curadoria), value: lupa }
+                      - { label: Diamante (qualidade), value: diamante }
+                      - { label: Folha (natural), value: folha }
+                      - { label: Coração, value: coracao }
+                      - { label: Gota, value: gota }
+                      - { label: Estrela, value: estrela }
+                      - { label: Presente, value: presente }
+                  - { name: title, label: Título, widget: string }
+                  - { name: text, label: Texto, widget: text, required: false }
+          - name: testimonials
+            label: Depoimentos
+            widget: object
+            collapsed: true
+            fields:
+              - { name: title, label: Título, widget: string, default: 'Quem usa, conta' }
+              - name: items
+                label: Depoimentos
+                label_singular: depoimento
+                widget: list
+                max: 6
+                summary: '{{fields.name}}'
+                fields:
+                  - { name: name, label: Nome, widget: string }
+                  - { name: city, label: Cidade, widget: string, required: false }
+                  - { name: text, label: Depoimento, widget: text }
+          - name: instagram
+            label: Galeria do Instagram
+            widget: object
+            collapsed: true
+            fields:
+              - { name: title, label: Título, widget: string, default: 'Siga a gente no Instagram' }
+              - { name: subtitle, label: Subtítulo, widget: string, required: false }
+              - name: images
+                label: Fotos (6)
+                label_singular: foto
+                widget: list
+                max: 6
+                summary: '{{fields.alt}}'
+                fields:
+                  - name: image
+                    label: Foto
+                    widget: image
+                    media_processing: { enabled: true, format: { enabled: true, default: webp }, quality: 80, strip_metadata: true, width: 1080, aspect_ratio: '1:1' }
+                  - { name: alt, label: Descrição da foto, widget: string, required: false }
+                  - { name: link, label: 'Link do post (opcional)', widget: string, required: false }
+
+      - name: sobre
+        label: Página Sobre
+        file: content/settings/sobre.json
+        preview_path: sobre
+        fields:
+          - { name: eyebrow, label: Rótulo pequeno, widget: string, required: false }
+          - { name: title, label: Título, widget: string }
+          - { name: intro, label: Frase de abertura, widget: text, required: false }
+          - name: image
+            label: Foto
+            widget: image
+            required: false
+            media_processing: { enabled: true, format: { enabled: true, default: webp }, quality: 82, strip_metadata: true, width: 1600, aspect_ratio: '4:5' }
+          - { name: imageAlt, label: Descrição da foto, widget: string, required: false }
+          - { name: body, label: Texto, widget: markdown, modes: [rich_text], buttons: [bold, italic, link, heading-two, bulleted-list], editor_components: [], required: false }
+          - { name: signature, label: Assinatura, widget: string, required: false }
+
+      - name: contato
+        label: Página Contato
+        file: content/settings/contato.json
+        preview_path: contato
+        fields:
+          - { name: eyebrow, label: Rótulo pequeno, widget: string, required: false }
+          - { name: title, label: Título, widget: string }
+          - { name: intro, label: Texto de abertura, widget: text, required: false }
+          - { name: formTitle, label: Título do formulário, widget: string, required: false }
+          - { name: successMessage, label: Mensagem após enviar, widget: string, required: false }
+          - { name: showMap, label: Mostrar mapa, widget: boolean, default: true, required: false }
+
+  # ── Loja ────────────────────────────────────────────────────────────────
+  - name: loja
+    label: Loja
+    label_singular: Configuração
+    description: Categorias, ordem dos produtos e dados da loja (logo, WhatsApp, endereço, redes sociais).
+    files:
+      - name: categorias
+        label: Categorias
+        file: content/settings/categorias.json
+        preview_path: categorias
+        fields:
+          - name: items
+            label: Categorias
+            label_singular: categoria
+            widget: list
+            summary: '{{fields.name}}'
+            hint: 'Arraste para reordenar. A ordem aqui é a ordem no site.'
+            fields:
+              - { name: name, label: Nome, widget: string }
+              - { name: slug, label: Endereço da página, widget: string, pattern: ['^[a-z0-9-]+$', 'Use só letras minúsculas sem acento, números e hífen. Ex.: maquiagem'], hint: 'Ex.: maquiagem → site/categoria/maquiagem. Evite mudar depois de criado: os produtos usam este endereço.' }
+              - { name: description, label: Descrição curta, widget: string, required: false }
+              - name: image
+                label: Foto
+                widget: image
+                required: false
+                media_processing: { enabled: true, format: { enabled: true, default: webp }, quality: 82, strip_metadata: true, width: 1200, aspect_ratio: '4:5' }
+              - name: subcategories
+                label: Subcategorias
+                label_singular: subcategoria
+                widget: list
+                required: false
+                summary: '{{fields.name}}'
+                fields:
+                  - { name: name, label: Nome, widget: string }
+              - { name: hidden, label: Esconder do site, widget: boolean, default: false, required: false }
+
+      - name: ordem
+        label: Ordem dos produtos
+        file: content/settings/ordem.json
+        fields:
+          - name: products
+            label: Produtos (arraste para ordenar)
+            label_singular: produto
+            widget: list
+            required: false
+            hint: 'Os produtos desta lista aparecem primeiro, na ordem em que estão. Os demais vêm depois, dos mais novos para os mais antigos.'
+            field: { name: product, label: Produto, widget: relation, collection: produtos, search_fields: [name], display_fields: [name], value_field: '{{slug}}' }
+
+      - name: loja
+        label: Configurações da loja
+        file: content/settings/loja.json
+        preview_path: contato
+        fields:
+          - { name: name, label: Nome da loja, widget: string }
+          - { name: tagline, label: Slogan, widget: string, required: false }
+          - name: logo
+            label: Logo (opcional)
+            widget: image
+            required: false
+            hint: 'PNG com fundo transparente ou SVG. Se vazio, o nome da loja aparece em letras elegantes.'
+            media_processing: { enabled: false }
+          - { name: whatsapp, label: Número do WhatsApp, widget: string, pattern: ['^\d{12,13}$', 'Use só números com DDI e DDD. Ex.: 5511999999999'], hint: 'Só números, com 55 + DDD. Ex.: 5511999999999' }
+          - { name: whatsappMessage, label: Mensagem do botão Comprar, widget: text, hint: 'Variáveis: {produto} {variacao} {preco} {link} {loja}' }
+          - { name: whatsappSoldOutMessage, label: Mensagem de produto esgotado, widget: text, required: false, hint: 'Usada no botão “Avise-me quando chegar”.' }
+          - { name: whatsappGeneralMessage, label: Mensagem do atendimento geral, widget: string, required: false }
+          - { name: email, label: E-mail, widget: string, required: false }
+          - { name: phone, label: Telefone, widget: string, required: false }
+          - name: address
+            label: Endereço
+            widget: object
+            collapsed: true
+            fields:
+              - { name: street, label: Rua e número, widget: string, required: false }
+              - { name: district, label: Bairro, widget: string, required: false }
+              - { name: city, label: Cidade, widget: string, required: false }
+              - { name: state, label: Estado (UF), widget: string, required: false }
+              - { name: zip, label: CEP, widget: string, required: false }
+          - { name: mapQuery, label: Endereço para o mapa (opcional), widget: string, required: false, hint: 'Se vazio, o mapa usa o endereço acima.' }
+          - name: hours
+            label: Horários
+            label_singular: horário
+            widget: list
+            summary: '{{fields.days}}: {{fields.time}}'
+            fields:
+              - { name: days, label: Dias, widget: string, hint: 'Ex.: Segunda a sexta' }
+              - { name: time, label: Horário, widget: string, hint: 'Ex.: 10h às 19h' }
+          - name: social
+            label: Redes sociais
+            widget: object
+            collapsed: true
+            fields:
+              - { name: instagram, label: Instagram (link), widget: string, required: false }
+              - { name: instagramHandle, label: 'Instagram (@usuario)', widget: string, required: false }
+              - { name: tiktok, label: TikTok (link), widget: string, required: false }
+              - { name: facebook, label: Facebook (link), widget: string, required: false }
+              - { name: pinterest, label: Pinterest (link), widget: string, required: false }
+              - { name: youtube, label: YouTube (link), widget: string, required: false }
+          - name: footer
+            label: Rodapé
+            widget: object
+            collapsed: true
+            fields:
+              - { name: about, label: Texto sobre a loja, widget: text, required: false }
+              - { name: note, label: Aviso, widget: text, required: false }
+              - { name: copyright, label: Direitos autorais, widget: string, required: false, hint: '{ano} vira o ano atual.' }
+          - name: seo
+            label: Google e compartilhamento
+            widget: object
+            collapsed: true
+            fields:
+              - { name: title, label: Título do site, widget: string, required: false }
+              - { name: description, label: Descrição do site, widget: text, required: false }
+              - name: image
+                label: Imagem de compartilhamento
+                widget: image
+                required: false
+                hint: 'Aparece quando alguém compartilha o site no WhatsApp ou redes sociais.'
+                media_processing: { enabled: true, format: { enabled: true, default: webp }, quality: 82, strip_metadata: true, width: 2000 }
+          - { name: formEndpoint, label: 'Endereço do formulário (opcional)', widget: string, required: false, hint: 'Ex.: endereço do Formspree. Se vazio, o formulário de contato abre o WhatsApp.' }

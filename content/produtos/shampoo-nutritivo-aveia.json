@@ -1,0 +1,28 @@
+{
+  "name": "Shampoo Nutritivo Aveia",
+  "category": "cabelos",
+  "subcategory": "Shampoos",
+  "price": 74.9,
+  "salePrice": null,
+  "short": "Limpeza suave com proteína de aveia para cabelos macios e brilhantes.",
+  "description": "Sem sulfatos agressivos, limpa sem ressecar e prepara os fios para o tratamento. Ideal para uso frequente.",
+  "howToUse": "Aplique no couro cabeludo molhado, massageie e enxágue. Repita se necessário.",
+  "ingredients": "Aqua, Sodium Lauroyl Methyl Isethionate, Avena Sativa Kernel Protein, Glycerin, Panthenol.",
+  "images": [
+    {
+      "src": "uploads/exemplo-shampoo-1.webp",
+      "alt": "Shampoo Nutritivo Aveia — foto principal"
+    },
+    {
+      "src": "uploads/exemplo-shampoo-2.webp",
+      "alt": "Shampoo Nutritivo Aveia — composição com outros produtos"
+    }
+  ],
+  "variants": [],
+  "stock": "available",
+  "isNew": false,
+  "featured": false,
+  "hidden": false,
+  "date": "2026-09-28T10:00:00.000Z",
+  "sku": ""
+}

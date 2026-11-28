@@ -1,0 +1,28 @@
+{
+  "name": "Eau de Parfum Fleur Rosée",
+  "category": "perfumes",
+  "subcategory": "Eau de Parfum",
+  "price": 259.9,
+  "salePrice": null,
+  "short": "Rosa, peônia e almíscar branco em um floral leve e delicado.",
+  "description": "Um floral **fresco e romântico**, com a delicadeza da peônia e o frescor da rosa ao amanhecer, sobre um fundo de almíscar branco.",
+  "howToUse": "Borrife nos pontos de pulsação e, se desejar, uma vez no ar para caminhar através da névoa.",
+  "ingredients": "Alcohol Denat., Parfum, Aqua, Citronellol, Geraniol, Hydroxycitronellal, Linalool.",
+  "images": [
+    {
+      "src": "uploads/exemplo-fleur-1.webp",
+      "alt": "Eau de Parfum Fleur Rosée — foto principal"
+    },
+    {
+      "src": "uploads/exemplo-fleur-2.webp",
+      "alt": "Eau de Parfum Fleur Rosée — composição com outros produtos"
+    }
+  ],
+  "variants": [],
+  "stock": "available",
+  "isNew": true,
+  "featured": false,
+  "hidden": false,
+  "date": "2026-11-12T10:00:00.000Z",
+  "sku": ""
+}

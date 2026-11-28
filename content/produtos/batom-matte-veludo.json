@@ -1,0 +1,51 @@
+{
+  "name": "Batom Matte Veludo",
+  "category": "maquiagem",
+  "subcategory": "Lábios",
+  "price": 79.9,
+  "salePrice": 64.9,
+  "short": "Cor intensa em uma única camada, com toque aveludado e conforto o dia inteiro.",
+  "description": "Um batom de **alta pigmentação** e acabamento matte que não resseca. A fórmula com manteiga de karité e vitamina E desliza com facilidade e garante conforto por até 8 horas.\n\n- Acabamento matte aveludado\n- Não transfere com facilidade\n- Embalagem metálica recarregável",
+  "howToUse": "Aplique diretamente nos lábios, começando pelo centro e esfumando para as extremidades. Para um efeito mais suave, aplique com a ponta dos dedos.",
+  "ingredients": "Ricinus Communis Seed Oil, Butyrospermum Parkii (Karité) Butter, Tocopheryl Acetate (Vitamina E), Cera Alba, Mica, CI 77491, CI 15850.",
+  "images": [
+    {
+      "src": "uploads/exemplo-batom-1.webp",
+      "alt": "Batom Matte Veludo — foto principal"
+    },
+    {
+      "src": "uploads/exemplo-batom-2.webp",
+      "alt": "Batom Matte Veludo — composição com outros produtos"
+    }
+  ],
+  "variants": [
+    {
+      "name": "Cor",
+      "options": [
+        {
+          "label": "Terracota",
+          "color": "#A65A4E"
+        },
+        {
+          "label": "Rosé",
+          "color": "#B7756A"
+        },
+        {
+          "label": "Malva",
+          "color": "#8E4A45"
+        },
+        {
+          "label": "Nude",
+          "color": "#C69485",
+          "soldOut": true
+        }
+      ]
+    }
+  ],
+  "stock": "available",
+  "isNew": true,
+  "featured": false,
+  "hidden": false,
+  "date": "2026-11-20T10:00:00.000Z",
+  "sku": ""
+}

@@ -1,0 +1,42 @@
+{
+  "name": "Óculos de Sol Gatinho",
+  "category": "acessorios",
+  "subcategory": "Óculos",
+  "price": 189.9,
+  "salePrice": null,
+  "short": "Armação de acetato com lentes degradê e proteção UV400.",
+  "description": "O formato gatinho que valoriza o rosto, em acetato leve e resistente. Lentes com **proteção UV400**.",
+  "howToUse": "Guarde no estojo e limpe as lentes apenas com a flanela que acompanha o produto.",
+  "ingredients": "Armação em acetato. Lentes em policarbonato com proteção UV400. Acompanha estojo e flanela.",
+  "images": [
+    {
+      "src": "uploads/exemplo-oculos-1.webp",
+      "alt": "Óculos de Sol Gatinho — foto principal"
+    },
+    {
+      "src": "uploads/exemplo-oculos-2.webp",
+      "alt": "Óculos de Sol Gatinho — composição com outros produtos"
+    }
+  ],
+  "variants": [
+    {
+      "name": "Cor",
+      "options": [
+        {
+          "label": "Café",
+          "color": "#2A1D16"
+        },
+        {
+          "label": "Tartaruga",
+          "color": "#6B4A32"
+        }
+      ]
+    }
+  ],
+  "stock": "available",
+  "isNew": true,
+  "featured": false,
+  "hidden": false,
+  "date": "2026-11-08T10:00:00.000Z",
+  "sku": ""
+}
