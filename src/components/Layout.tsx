@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
-import { refreshCatalog } from '../data/catalog'
+import { refreshCatalog, useCatalog } from '../data/catalog'
 import { Footer } from './Footer'
 import { Header } from './Header'
+import { StoreStatus } from './StoreStatus'
 import { WhatsAppFloat } from './WhatsAppFloat'
 
 function ScrollToTop() {
@@ -19,13 +20,16 @@ function ScrollToTop() {
 
 export function Layout() {
   const { pathname } = useLocation()
+  const { content, live } = useCatalog()
   // A transição suave entre páginas só acontece na navegação (não no primeiro carregamento)
   const firstLoad = useRef(true)
   useEffect(() => {
     firstLoad.current = false
-    // Busca os dados mais recentes do Supabase (preço, estoque, produtos novos...)
+    // Confere se algo mudou no painel desde a publicação (preço, estoque, fotos, produtos novos...)
     void refreshCatalog()
   }, [])
+  // Publicação sem os dados da loja: mostra "carregando" até eles chegarem do Supabase
+  if (content.placeholder) return <StoreStatus live={live} />
   return (
     <>
       <a

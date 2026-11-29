@@ -3,7 +3,10 @@ import { renderToString } from 'react-dom/server'
 import { StaticRouter } from 'react-router-dom'
 import { App } from './App'
 import { SeoContext } from './components/Seo'
+import { SUPABASE_ANON_KEY, SUPABASE_URL, supabaseConfigured } from './config'
 import { getCatalog } from './data/catalog'
+import { DEMO_STORAGE_KEY } from './data/live'
+import { contentVersion, VERSION_QUERIES } from './data/version'
 import { headHtml, type SeoData } from './lib/seo'
 
 /** Gera o HTML de uma rota (usado por scripts/prerender.mjs) */
@@ -42,5 +45,23 @@ export function productDates() {
   return Object.fromEntries(getCatalog().products.map((p) => [p.slug, p.date ?? '']))
 }
 
+/**
+ * Dados do script embutido no <head> (scripts/prerender.mjs), que confere logo ao abrir se os
+ * dados publicados ainda são os atuais do Supabase.
+ */
+export function liveCheck() {
+  if (!supabaseConfigured()) return { mode: 'demo' as const, storageKey: DEMO_STORAGE_KEY }
+  return {
+    mode: 'supabase' as const,
+    url: SUPABASE_URL.trim().replace(/\/+$/, ''),
+    key: SUPABASE_ANON_KEY.trim(),
+    version: getCatalog().content.version ?? '',
+    queries: [...VERSION_QUERIES],
+    /** código-fonte de contentVersion (a mesma conta feita no build) */
+    versionSource: contentVersion.toString(),
+  }
+}
+
+export { contentVersion }
 export const basePath = import.meta.env.BASE_URL
 export const siteUrl = __SITE_URL__

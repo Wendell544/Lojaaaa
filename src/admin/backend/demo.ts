@@ -3,7 +3,7 @@
  * Ótimo para testar ou mostrar a loja. Login: qualquer e-mail com a senha "demo".
  * O site, aberto neste mesmo navegador, mostra as alterações.
  */
-import initialContent from 'virtual:content'
+import exampleContent from 'virtual:exemplo'
 import { DEMO_STORAGE_KEY } from '../../data/live'
 import { type CategoryRow, type ContentRows, type ProductRow, rowsFromContent } from '../../data/rows'
 import type { AdminUser, AuthEvent, Backend } from './types'
@@ -13,7 +13,7 @@ const USER_KEY = 'vitrine-demo-usuario'
 function read(): ContentRows {
   const raw = window.localStorage.getItem(DEMO_STORAGE_KEY)
   if (raw) return JSON.parse(raw) as ContentRows
-  const seeded = rowsFromContent(initialContent)
+  const seeded = rowsFromContent(exampleContent)
   write(seeded)
   return seeded
 }

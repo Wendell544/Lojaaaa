@@ -1,6 +1,7 @@
 /**
  * Busca o conteúdo atualizado da loja (Supabase ou modo demonstração).
- * O site abre com o conteúdo da última publicação e, em seguida, troca pelo mais recente.
+ * O HTML publicado já vem com os dados da última publicação; ao abrir, o site confere se algo
+ * mudou desde então (ver src/data/version.ts) e, se mudou, mostra direto os dados novos.
  */
 import { SUPABASE_ANON_KEY, SUPABASE_URL, supabaseConfigured } from '../config'
 import type { CategoryRow, ContentRows, ProductRow, SettingRow } from './rows'
@@ -20,21 +21,30 @@ export function liveSource(): LiveSource {
   }
 }
 
-/** Lê as tabelas pela API REST do Supabase (sem biblioteca: deixa o site leve) */
+/**
+ * Lê as tabelas pela API REST do Supabase (sem biblioteca: deixa o site leve).
+ * São as mesmas linhas das consultas de versão (src/data/version.ts): todas as configurações
+ * e categorias e só os produtos visíveis.
+ */
 export async function fetchSupabaseRows(
   url = SUPABASE_URL,
   key = SUPABASE_ANON_KEY,
   fetchImpl: typeof fetch = fetch,
+  options: { timeoutMs?: number } = {},
 ): Promise<ContentRows> {
-  const base = `${url.replace(/\/+$/, '')}/rest/v1`
-  const headers = { apikey: key, Authorization: `Bearer ${key}`, Accept: 'application/json' }
+  const base = `${url.trim().replace(/\/+$/, '')}/rest/v1`
+  const headers = { apikey: key.trim(), Authorization: `Bearer ${key.trim()}`, Accept: 'application/json' }
+  const init: RequestInit = { headers }
+  // no navegador, sempre a resposta mais nova (nunca do cache)
+  if (typeof window !== 'undefined') init.cache = 'no-store'
+  if (options.timeoutMs) init.signal = AbortSignal.timeout(options.timeoutMs)
   const get = async <T>(path: string): Promise<T> => {
-    const response = await fetchImpl(`${base}/${path}`, { headers })
+    const response = await fetchImpl(`${base}/${path}`, init)
     if (!response.ok) throw new Error(`Supabase respondeu ${response.status} em ${path}: ${await response.text()}`)
     return (await response.json()) as T
   }
   const [settings, categories, products] = await Promise.all([
-    get<SettingRow[]>('loja_settings?select=key,value'),
+    get<SettingRow[]>('loja_settings?select=*'),
     get<CategoryRow[]>('loja_categories?select=*&order=position.asc'),
     get<ProductRow[]>('loja_products?select=*&hidden=eq.false&order=position.asc,created_at.desc'),
   ])

@@ -321,6 +321,41 @@
   transform: none;
 }
 
+/* ---------- Ao abrir: a página só aparece com os dados atuais da loja (script do <head>, ver scripts/prerender.mjs) ---------- */
+/* (visibility, sem transição de opacidade: assim o navegador e o Lighthouse medem a pintura da página normalmente) */
+.carregando-dados #root {
+  visibility: hidden;
+}
+/* indicador discreto, só se a espera passar de ~0,7 s */
+.carregando-dados body::after {
+  content: '';
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border: 1.5px solid var(--color-line);
+  border-top-color: var(--color-nude);
+  border-radius: 50%;
+  animation:
+    carregando-gira 900ms linear infinite,
+    carregando-surge 300ms ease 700ms both;
+}
+@keyframes carregando-gira {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes carregando-surge {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 /* Rolagem horizontal sem barra visível (carrossel) */
 .no-scrollbar {
   scrollbar-width: none;

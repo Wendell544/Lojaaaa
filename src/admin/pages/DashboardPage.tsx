@@ -119,6 +119,20 @@ export function DashboardPage() {
         </section>
       ) : null}
 
+      {!empty && !setting('loja') ? (
+        <section className="a-card mb-8 border-ink">
+          <h2 className="font-serif text-2xl">Falta pouco para a loja aparecer no site</h2>
+          <p className="mt-2 text-[0.9rem] text-stone-ink">
+            Preencha o nome da loja e o WhatsApp em Configurações. Até lá, o site mostra “Estamos preparando a loja”.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <Link to="/configuracoes" className="a-btn a-btn-primary">
+              Abrir Configurações
+            </Link>
+          </div>
+        </section>
+      ) : null}
+
       <section aria-label="Resumo" className="mb-10 grid grid-cols-2 gap-3 md:grid-cols-4">
         {stat('Produtos no site', totals.visible, `${products.length} cadastrados`, '/produtos')}
         {stat('Esgotados', totals.soldOut, 'com o selo “Esgotado”', '/produtos?filtro=esgotados')}

@@ -6,8 +6,10 @@ pagamento: o botão **Comprar pelo WhatsApp** abre a conversa com a loja já com
 
 - **Site:** React + Vite + TypeScript + Tailwind, publicado no **GitHub Pages**.
 - **Painel `/admin`:** painel próprio, sem código, com login, dados e fotos no **Supabase**.
-- **Atualização na hora:** o site busca os dados do Supabase ao abrir. O GitHub Actions também
-  republica o HTML de cada página (para o Google e a prévia de links no WhatsApp).
+- **Sempre os dados atuais:** o HTML de cada página já sai pronto com os dados do Supabase. Ao abrir,
+  o site confere se algo mudou no painel depois disso e, se mudou, já aparece com os dados novos
+  (nunca mostra uma versão antiga trocando pela nova). O GitHub Actions confere a cada 15 minutos e
+  republica sozinho quando há mudança.
 
 > Sem o Supabase configurado, tudo funciona em **modo demonstração**: produtos de exemplo e painel com
 > qualquer e-mail e a senha `demo` (as alterações ficam só no navegador). As fotos de exemplo são
@@ -38,8 +40,8 @@ pagamento: o botão **Comprar pelo WhatsApp** abre a conversa com a loja já com
    painel em `.../admin/`.
 
 O fluxo `.github/workflows/deploy.yml` roda os testes, gera o site e publica. Ele roda a cada
-alteração na `main`, a cada 6 horas, manualmente e, se você quiser, a cada alteração no painel
-(passo 2.8).
+alteração na `main`, quando algo muda no painel (o fluxo `verificar.yml` confere a cada 15 minutos),
+uma vez por dia, manualmente e, se você quiser, na hora de cada alteração (passo 2.8).
 
 **Endereço do site:** o caminho é configurado sozinho pelo nome do repositório (`scripts/site-env.ts`).
 Para usar um **domínio próprio**, crie o arquivo `public/CNAME` contendo só o domínio
@@ -98,8 +100,9 @@ Abra `.../admin/` e entre com o e-mail e a senha do passo 2.3. Com o banco vazio
 **Importar loja de exemplo**: ele copia categorias, 20 produtos, textos e fotos de exemplo para o
 Supabase, para você ir trocando pelos seus. Também dá para começar do zero em **Configurações**.
 
-Enquanto o Supabase não tiver os dados da loja (nome em Configurações), o site continua mostrando o
-conteúdo de exemplo da pasta `/content`.
+Enquanto o Supabase não tiver os dados da loja (nome e WhatsApp em **Configurações**), o site mostra
+“Estamos preparando a loja”. Com o Supabase configurado, o conteúdo de exemplo da pasta `/content`
+nunca aparece no site (ele só serve para o botão **Importar loja de exemplo**).
 
 ### 2.7 E-mails de recuperação de senha (recomendado)
 O envio de e-mails que já vem no Supabase tem limite baixo por hora e, em projetos novos, pode
@@ -107,11 +110,16 @@ entregar só para e-mails da equipe do projeto. Para o **Esqueci minha senha** f
 configure um SMTP próprio em **Authentication → Emails → SMTP Settings**. Serviços como Resend ou
 Brevo têm plano gratuito. Para traduzir o texto do e-mail, use **Authentication → Emails → Templates**.
 
-### 2.8 (Opcional) Republicar o site a cada alteração
-O site já mostra os dados novos para quem abre a página. Para que o Google e a prévia de links do
-WhatsApp também se atualizem em cerca de 1 minuto (e não a cada 6 horas), rode
-[`supabase/publicar-automatico.sql`](supabase/publicar-automatico.sql). As instruções estão no
-próprio arquivo: você vai precisar de um token do GitHub com permissão **Actions: Read and write**.
+### 2.8 (Opcional) Republicar o site na hora de cada alteração
+Não é obrigatório: quem abre o site já vê os dados novos, e o GitHub confere a cada 15 minutos e
+republica sozinho. Para republicar em cerca de 1 minuto (Google e prévia de links do WhatsApp
+atualizados mais rápido), rode [`supabase/publicar-automatico.sql`](supabase/publicar-automatico.sql).
+As instruções estão no próprio arquivo: você vai precisar de um token do GitHub com permissão
+**Actions: Read and write**.
+
+> O GitHub pausa as tarefas automáticas de repositórios sem nenhum commit por 60 dias e avisa por
+> e-mail. Se isso acontecer, abra **Actions → Verificar alterações da loja** e clique em
+> **Enable workflow**. Mesmo pausado, o site continua mostrando os dados atuais.
 
 ---
 
@@ -192,7 +200,9 @@ npm run dev          # site em http://localhost:5173 e painel em http://localhos
 ## 6. Estrutura do projeto
 
 ```
-├── .github/workflows/deploy.yml  publicação no GitHub Pages
+├── .github/workflows/
+│   ├── deploy.yml                publicação no GitHub Pages
+│   └── verificar.yml             a cada 15 min: republica se algo mudou no painel
 ├── admin/index.html              página do painel
 ├── content/                      conteúdo de EXEMPLO (usado sem Supabase)
 ├── supabase/
@@ -210,9 +220,13 @@ npm run dev          # site em http://localhost:5173 e painel em http://localhos
 
 **Como os dados chegam ao site:**
 1. No build, cada página vira um HTML completo, com título, descrição, imagem de compartilhamento e
-   dados estruturados, gerado a partir do Supabase.
-2. Ao abrir, o site busca os dados mais recentes no Supabase (preços, estoque, produtos novos) e
-   atualiza a página.
+   dados estruturados, gerado a partir do Supabase. A publicação guarda a “versão” desses dados
+   (`src/data/version.ts`, arquivo `versao.txt`).
+2. Ao abrir, um script pequeno no `<head>` pergunta ao Supabase a versão atual dos dados (uma consulta
+   leve). Se for a mesma, a página aparece na hora. Se algo mudou no painel depois da publicação, a
+   página espera os dados novos e já aparece com eles — o visitante nunca vê a versão antiga trocando.
+3. A cada 15 minutos, `verificar.yml` compara a versão do Supabase com a publicada e, se mudou,
+   republica o site.
 
 ---
 
@@ -257,6 +271,11 @@ Confira o passo 2.4 (Site URL e Redirect URLs).
 **Salvei no painel, mas o site não mudou.**
 Recarregue a página do site. Se o problema continuar, confira se `src/config.ts` tem os dados do
 mesmo projeto Supabase.
+
+**Ainda aparecem as ilustrações de exemplo (frascos sobre pedestais).**
+Com o Supabase configurado, o site só mostra o que está cadastrado no painel. Se elas aparecem, é
+porque a **loja de exemplo foi importada**: troque as fotos ou exclua esses produtos (e a foto da
+abertura em **Página inicial**) no painel.
 
 **Formulário de contato:** por padrão, abre o WhatsApp da loja com a mensagem preenchida. Para
 receber por e-mail, crie um formulário gratuito no [Formspree](https://formspree.io) e cole o

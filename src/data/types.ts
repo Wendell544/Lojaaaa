@@ -167,6 +167,13 @@ export interface SiteContent {
   order: string[]
   /** ano do build (rodapé) */
   year: number
+  /** "impressão digital" dos dados do Supabase usados na publicação (ver src/data/version.ts) */
+  version?: string
+  /**
+   * A publicação não tem os dados da loja (Supabase vazio ou fora do ar no momento do build):
+   * o site busca tudo ao abrir — nunca mostra conteúdo de exemplo no lugar.
+   */
+  placeholder?: boolean
 }
 
 /* ---------- formatos já organizados para as páginas ---------- */

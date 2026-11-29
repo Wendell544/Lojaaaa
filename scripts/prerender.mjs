@@ -16,13 +16,75 @@ const ssrDir = resolve(root, 'dist-ssr')
 const ssrEntry = ['entry-server.js', 'entry-server.mjs'].map((f) => resolve(ssrDir, f)).find(existsSync)
 if (!ssrEntry) throw new Error('dist-ssr/entry-server.js não encontrado. Rode o build completo (npm run build).')
 
-const { render, routes, basePath, siteUrl, productDates } = await import(pathToFileURL(ssrEntry).href)
+const { render, routes, basePath, siteUrl, productDates, liveCheck, contentVersion } = await import(pathToFileURL(ssrEntry).href)
 const base = basePath.endsWith('/') ? basePath : `${basePath}/`
 const site = siteUrl.replace(/\/+$/, '')
 
 let template = await readFile(resolve(dist, 'index.html'), 'utf8')
 // Remove o aviso de "publicação errada" (ele só serve para os arquivos-fonte)
 template = template.replace(/\s*<!-- Este aviso[\s\S]*?<div id="aviso-publicacao"[\s\S]*?<\/div>\n/, '\n')
+
+// ── Script do <head>: confere, logo ao abrir, se os dados publicados ainda são os atuais ──────────
+// Se algo mudou no painel depois da publicação, a página fica escondida (fundo da loja + indicador
+// discreto) até o app colocar os dados novos na tela: o visitante nunca vê a versão antiga trocando.
+const check = liveCheck()
+const json = (value) => JSON.stringify(value).replace(/</g, '\\u003c')
+let headScript
+if (check.mode === 'supabase') {
+  // A conta embutida no HTML precisa dar exatamente o mesmo resultado que a do build
+  const embedded = new Function(`return (${check.versionSource})`)()
+  const sample = [
+    [{ key: 'loja', updated_at: '2026-01-01T10:00:00.123+00:00' }, { key: 'home', updated_at: null }],
+    [{ slug: 'b', updated_at: '2026-01-02T10:00:00+00:00' }, { slug: 'a', updated_at: '2026-01-03T10:00:00+00:00' }],
+    [{ id: 'f47ac10b-58cc-4372-a567-0e02b2c3d479', updated_at: '2026-01-04T10:00:00+00:00' }],
+  ]
+  if (embedded(...sample) !== contentVersion(...sample)) throw new Error('A versão calculada no HTML difere da do build (src/data/version.ts).')
+
+  const config = json({ u: check.url, k: check.key, v: check.version, q: check.queries })
+  headScript = `<script>
+      // Confere se a loja mudou no painel depois da publicação: a página só aparece com os dados atuais
+      ;(function () {
+        var d = document.documentElement, L = (window.__LOJA__ = ${config}), ok = false
+        function mostrar() { if (!ok) { ok = true; d.classList.remove('carregando-dados') } }
+        window.__lojaMostrar = mostrar
+        try {
+          d.classList.add('carregando-dados')
+          setTimeout(mostrar, 5000)
+          var versao = ${check.versionSource.replace(/<\/script/gi, '<\\/script')}
+          var h = { apikey: L.k, Authorization: 'Bearer ' + L.k, Accept: 'application/json' }
+          window.__lojaVersao = Promise.all(L.q.map(function (q) {
+            return fetch(L.u + '/rest/v1/' + q, { headers: h, cache: 'no-store' }).then(function (r) {
+              if (!r.ok) throw new Error('HTTP ' + r.status)
+              return r.json()
+            })
+          })).then(function (r) {
+            var v = versao(r[0], r[1], r[2])
+            if (v === L.v) mostrar()
+            return v
+          }, function () {
+            mostrar()
+            return null
+          })
+        } catch (e) {
+          mostrar()
+        }
+      })()
+    </script>`
+} else {
+  headScript = `<script>
+      // Modo demonstração com alterações feitas no painel deste navegador: aplica antes de mostrar
+      ;(function () {
+        var d = document.documentElement, ok = false
+        window.__lojaMostrar = function () { if (!ok) { ok = true; d.classList.remove('carregando-dados') } }
+        try {
+          if (localStorage.getItem(${json(check.storageKey)})) {
+            d.classList.add('carregando-dados')
+            setTimeout(window.__lojaMostrar, 4000)
+          }
+        } catch (e) {}
+      })()
+    </script>`
+}
 
 // Pré-carrega as fontes usadas logo no início da página (evita "piscar" o texto)
 const assets = readdirSync(resolve(dist, 'assets'))
@@ -31,7 +93,7 @@ const fonts = [
   assets.find((f) => /^cormorant-garamond-latin-300-normal.*\.woff2$/.test(f)),
 ].filter(Boolean)
 const preload = fonts.map((f) => `<link rel="preload" href="${base}assets/${f}" as="font" type="font/woff2" crossorigin />`).join('\n    ')
-template = template.replace('<!--app-head-->', `${preload}\n    <!--app-head-->`)
+template = template.replace('<!--app-head-->', `${headScript}\n    ${preload}\n    <!--app-head-->`)
 
 // O HTML já chega pronto: o JavaScript pode baixar depois das fontes e da foto principal
 template = template
@@ -85,5 +147,13 @@ await writeFile(
 )
 await writeFile(resolve(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: ${base}admin/\n\nSitemap: ${site}/sitemap.xml\n`)
 
+// versao.txt: versão dos dados desta publicação (o GitHub Actions compara com o Supabase e
+// publica de novo quando algo muda no painel — .github/workflows/verificar.yml)
+if (check.mode === 'supabase') await writeFile(resolve(dist, 'versao.txt'), `${check.version}\n`)
+
 await rm(ssrDir, { recursive: true, force: true })
-console.log(`✓ ${count} páginas pré-renderizadas + 404.html, sitemap.xml e robots.txt (${site})`)
+await rm(resolve(root, 'node_modules/.loja'), { recursive: true, force: true })
+console.log(
+  `✓ ${count} páginas pré-renderizadas + 404.html, sitemap.xml e robots.txt (${site})` +
+    (check.mode === 'supabase' ? ` — dados do Supabase, versão ${check.version || '(sem dados: o site busca ao abrir)'}` : ' — modo demonstração'),
+)

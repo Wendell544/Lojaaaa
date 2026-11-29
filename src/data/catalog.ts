@@ -2,12 +2,12 @@
  * Catálogo da loja, já organizado para as páginas.
  *
  * Começa com o conteúdo da última publicação (o mesmo do HTML pré-renderizado) e, no navegador,
- * é atualizado com os dados mais recentes do Supabase. Os componentes usam `useCatalog()`.
+ * confere os dados mais recentes do Supabase (ver `refreshCatalog`). Os componentes usam `useCatalog()`.
  */
 import { createContext, useContext, useSyncExternalStore } from 'react'
 import initialContent from 'virtual:content'
 import { buildCategories, buildProducts } from '../lib/catalog'
-import { contentFromRows } from './rows'
+import { contentFromRows, placeholderContent, rowsVersion } from './rows'
 import { fetchLiveRows, liveSource } from './live'
 import type { Product, SiteContent } from './types'
 
@@ -63,18 +63,51 @@ export function setContent(content: SiteContent, live: LiveStatus = 'ready') {
   emit(buildCatalog(content, live))
 }
 
-/** Busca os dados mais recentes (uma vez por carregamento do site) */
+/** Funções criadas pelo script do <head> (scripts/prerender.mjs) */
+type LojaWindow = Window & {
+  /** versão atual dos dados no Supabase (null se não conseguiu consultar) */
+  __lojaVersao?: Promise<string | null>
+  /** mostra a página, que fica escondida até os dados certos estarem na tela */
+  __lojaMostrar?: () => void
+}
+
+/** Mostra a página depois que a tela já foi atualizada com os dados certos */
+function reveal() {
+  const show = (window as LojaWindow).__lojaMostrar
+  if (show) requestAnimationFrame(() => requestAnimationFrame(show))
+}
+
+/**
+ * Confere os dados mais recentes (uma vez por carregamento do site).
+ *
+ * O script do <head> já perguntou ao Supabase a versão atual dos dados. Se for a mesma da
+ * publicação, a página aparece na hora, sem baixar mais nada. Se algo mudou no painel depois da
+ * publicação, a página continua escondida até os dados novos estarem na tela — assim o visitante
+ * nunca vê a versão antiga (nem fotos de exemplo) trocando pela nova.
+ */
 let started = false
 export async function refreshCatalog() {
-  if (started || typeof window === 'undefined' || !liveSource()) return
+  if (started || typeof window === 'undefined') return
   started = true
+  if (!liveSource()) return reveal()
   try {
+    const checked = await (window as LojaWindow).__lojaVersao
+    if (checked && checked === current.content.version) {
+      emit({ ...current, live: 'ready' })
+      return
+    }
     const rows = await fetchLiveRows()
-    const content = rows ? contentFromRows(rows, current.buildYear) : null
-    emit(content ? buildCatalog(content, 'ready') : { ...current, live: 'ready' })
+    if (!rows) {
+      emit({ ...current, live: 'ready' })
+      return
+    }
+    const content = contentFromRows(rows, current.buildYear) ?? placeholderContent(current.buildYear, rowsVersion(rows))
+    emit(buildCatalog(content, 'ready'))
   } catch (error) {
-    console.warn('[loja] Não foi possível atualizar os dados agora; mostrando a última publicação.', error)
+    console.warn('[loja] Não foi possível buscar os dados atualizados agora; mostrando a última publicação.', error)
     emit({ ...current, live: 'error' })
+  } finally {
+    reveal()
   }
 }
 

@@ -28,6 +28,7 @@ export default defineConfig(({ isSsrBuild }) => ({
               if (/node_modules\/(react|react-dom|scheduler)\//.test(id)) return 'react'
               if (id.includes('node_modules/react-router')) return 'router'
               if (id.includes('virtual:content')) return 'conteudo'
+              if (id.includes('virtual:exemplo')) return 'exemplo'
             },
           },
         },

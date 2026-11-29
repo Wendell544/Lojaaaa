@@ -1,8 +1,8 @@
-# Publica o site no GitHub Pages.
-# O site já busca os dados atualizados do Supabase ao abrir; esta publicação atualiza o HTML
-# pré-gerado (Google e prévia de links). Roda: a cada alteração na main, a cada 6 horas,
-# manualmente (Actions → Publicar site → Run workflow) e, se configurado, a cada alteração
-# no painel (supabase/publicar-automatico.sql).
+# Publica o site no GitHub Pages, com o HTML já gerado com os dados do Supabase.
+# Roda: a cada alteração na main; quando algo muda no painel (verificar.yml confere a cada
+# 15 minutos e, se configurado, supabase/publicar-automatico.sql na hora); uma vez por dia;
+# e manualmente (Actions → Publicar site → Run workflow).
+# Mesmo antes de publicar de novo, quem abre o site já vê os dados atuais (ver src/data/version.ts).
 name: Publicar site
 
 on:
@@ -10,7 +10,7 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    - cron: '17 */6 * * *'
+    - cron: '17 6 * * *'
 
 permissions:
   contents: read

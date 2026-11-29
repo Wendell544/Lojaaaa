@@ -1,0 +1,54 @@
+# Confere a cada 15 minutos se algo mudou no painel (Supabase) desde a última publicação.
+# Se mudou, publica o site de novo (workflow "Publicar site"), para o HTML já sair com os dados novos.
+# Leva poucos segundos e não custa nada em repositório público.
+# Para desligar: Actions → Verificar alterações da loja → ⋯ → Disable workflow.
+name: Verificar alterações da loja
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: verificar-alteracoes
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /package.json
+            /public/CNAME
+            /scripts/
+            /src/config.ts
+            /src/data/version.ts
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - id: versao
+        run: node --experimental-strip-types scripts/verificar-versao.mjs
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          BASE_PATH: ${{ vars.BASE_PATH }}
+
+      - name: Publicar o site de novo
+        if: steps.versao.outputs.mudou == 'true'
+        run: |
+          if gh run list --repo "$GITHUB_REPOSITORY" --workflow deploy.yml --limit 5 --json status --jq '.[].status' | grep -qv completed; then
+            echo "Já há uma publicação em andamento; a próxima verificação confere de novo."
+          else
+            gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}

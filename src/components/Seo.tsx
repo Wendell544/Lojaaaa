@@ -24,7 +24,8 @@ export function Seo({ title, description, path, image, type = 'website', jsonLd 
   const collector = useContext(SeoContext)
   const data = useMemo<SeoData>(
     () => ({
-      title: title ? `${title} · ${store.name}` : store.seo?.title || store.name,
+      // (sem nome: loja ainda não configurada no painel)
+      title: title ? (store.name ? `${title} · ${store.name}` : title) : store.seo?.title || store.name || 'Loja',
       description: (description || store.seo?.description || store.tagline || store.name).replace(/\s+/g, ' ').trim().slice(0, 300),
       url: pageUrl(path),
       image: assetUrl(image || store.shareImage || home.hero?.image?.src),

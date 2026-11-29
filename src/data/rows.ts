@@ -14,6 +14,7 @@ import type {
   StoreSettings,
   VariantGroup,
 } from './types'
+import { contentVersion } from './version'
 
 export interface ProductRow {
   id: string
@@ -119,6 +120,9 @@ export function categoryFromRow(r: CategoryRow): RawCategory {
 
 const EMPTY_HOME: HomeContent = { hero: { title: '' } }
 
+/** Versão (impressão digital) das linhas — igual à calculada pelo site ao abrir */
+export const rowsVersion = (rows: ContentRows) => contentVersion(rows.settings, rows.categories, rows.products)
+
 /** Monta o conteúdo do site a partir das linhas. Retorna null se a loja ainda não foi configurada. */
 export function contentFromRows(rows: ContentRows, year = new Date().getFullYear()): SiteContent | null {
   const setting = (key: SettingKey) => rows.settings.find((s) => s.key === key)?.value
@@ -134,6 +138,26 @@ export function contentFromRows(rows: ContentRows, year = new Date().getFullYear
     products: products.map(productFromRow),
     order: products.map((p) => p.slug),
     year,
+    version: rowsVersion(rows),
+  }
+}
+
+/**
+ * Conteúdo "vazio": a loja ainda não foi configurada no painel, ou o Supabase não respondeu no build.
+ * O site mostra "carregando" / "loja em preparação" — nunca os produtos de exemplo.
+ */
+export function placeholderContent(year = new Date().getFullYear(), version = ''): SiteContent {
+  return {
+    store: { name: '', whatsapp: '' },
+    home: EMPTY_HOME,
+    about: { title: 'Sobre' },
+    contact: { title: 'Contato' },
+    categories: [],
+    products: [],
+    order: [],
+    year,
+    version,
+    placeholder: true,
   }
 }
 

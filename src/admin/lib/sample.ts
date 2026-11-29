@@ -1,4 +1,4 @@
-import initialContent from 'virtual:content'
+import exampleContent from 'virtual:exemplo'
 import { type ContentRows, rowsFromContent } from '../../data/rows'
 import type { ImageAsset } from '../../data/types'
 import type { Backend } from '../backend/types'
@@ -13,7 +13,7 @@ const isAsset = (v: unknown): v is ImageAsset =>
  */
 export async function sampleRowsForSupabase(backend: Backend, onProgress: (done: number, total: number) => void): Promise<ContentRows> {
   const origin = window.location.origin
-  const rows = rowsFromContent(initialContent, (url) => (/^(https?:|data:)/.test(url) ? url : `${origin}${url}`))
+  const rows = rowsFromContent(exampleContent, (url) => (/^(https?:|data:)/.test(url) ? url : `${origin}${url}`))
 
   const found = new Map<string, ImageAsset>()
   const collect = (v: unknown) => {
