@@ -1,9 +1,10 @@
 import { PageHeader } from '../components/PageHeader'
 import { ProductGrid } from '../components/ProductGrid'
 import { Seo } from '../components/Seo'
-import { featuredProducts, home, homeHighlights } from '../data/catalog'
+import { useCatalog } from '../data/catalog'
 
 export default function HighlightsPage() {
+  const { featuredProducts, home, homeHighlights } = useCatalog()
   const seen = new Set<string>()
   const list = [...homeHighlights.map((h) => h.product), ...featuredProducts].filter((p) => !seen.has(p.slug) && seen.add(p.slug))
   return (

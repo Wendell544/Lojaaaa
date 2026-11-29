@@ -1,10 +1,11 @@
-import { home, store } from '../../data/catalog'
+import { useCatalog } from '../../data/catalog'
 import { Icon } from '../Icon'
 import { Img } from '../Img'
 import { Reveal } from '../Reveal'
 
 /** Galeria com 6 fotos do Instagram (editadas no painel) */
 export function InstagramGallery() {
+  const { home, store } = useCatalog()
   const images = (home.instagram?.images ?? []).filter((i) => i.image).slice(0, 6)
   if (!images.length) return null
   const profile = store.social?.instagram

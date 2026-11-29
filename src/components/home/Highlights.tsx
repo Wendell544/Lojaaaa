@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { home, homeHighlights } from '../../data/catalog'
+import { useCatalog } from '../../data/catalog'
 import { cx } from '../../lib/cx'
 import { Img } from '../Img'
 import { Price } from '../Price'
@@ -8,6 +8,7 @@ import { SectionHeading } from '../SectionHeading'
 
 /** Layout editorial alternando foto grande e texto (3 a 6 produtos escolhidos no painel) */
 export function Highlights() {
+  const { home, homeHighlights } = useCatalog()
   if (!homeHighlights.length) return null
   return (
     <section aria-labelledby="destaques-titulo" className="section-y">

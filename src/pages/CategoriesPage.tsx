@@ -1,9 +1,10 @@
 import { CategoryGrid } from '../components/CategoryGrid'
 import { PageHeader } from '../components/PageHeader'
 import { Seo } from '../components/Seo'
-import { categories, home } from '../data/catalog'
+import { useCatalog } from '../data/catalog'
 
 export default function CategoriesPage() {
+  const { categories, home } = useCatalog()
   return (
     <>
       <Seo

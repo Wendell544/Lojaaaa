@@ -1,8 +1,9 @@
-import { categories, home } from '../../data/catalog'
+import { useCatalog } from '../../data/catalog'
 import { CategoryGrid } from '../CategoryGrid'
 import { SectionHeading } from '../SectionHeading'
 
 export function CategoriesSection() {
+  const { categories, home } = useCatalog()
   if (!categories.length) return null
   return (
     <section aria-labelledby="categorias-titulo" className="section-y bg-sand/60">

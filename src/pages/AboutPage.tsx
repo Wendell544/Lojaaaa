@@ -4,10 +4,11 @@ import { Breadcrumbs } from '../components/Breadcrumbs'
 import { Img } from '../components/Img'
 import { Reveal } from '../components/Reveal'
 import { Seo } from '../components/Seo'
-import { aboutPage, store } from '../data/catalog'
+import { useCatalog } from '../data/catalog'
 import { plainText } from '../lib/format'
 
 export default function AboutPage() {
+  const { aboutPage, store } = useCatalog()
   const page = aboutPage
   return (
     <>

@@ -1,6 +1,6 @@
 import { useDeferredValue, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { categories, products } from '../data/catalog'
+import { useCatalog } from '../data/catalog'
 import { useFocusTrap } from '../hooks/useFocusTrap'
 import { useLockBodyScroll } from '../hooks/useLockBodyScroll'
 import { searchProducts } from '../lib/catalog'
@@ -12,6 +12,7 @@ import { Price } from './Price'
 
 /** Busca instantânea por nome e categoria, aberta pelo ícone de lupa */
 export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const { categories, products } = useCatalog()
   const ref = useRef<HTMLDivElement>(null)
   const [query, setQuery] = useState('')
   const deferred = useDeferredValue(query)

@@ -4,11 +4,12 @@ import { PageHeader } from '../components/PageHeader'
 import { Reveal } from '../components/Reveal'
 import { Seo } from '../components/Seo'
 import { SocialLinks } from '../components/SocialLinks'
-import { contactPage, store } from '../data/catalog'
+import { useCatalog } from '../data/catalog'
 import { addressLines, formatPhone } from '../lib/store-info'
 import { onlyDigits, whatsappUrl } from '../lib/whatsapp'
 
 export default function ContactPage() {
+  const { contactPage, store } = useCatalog()
   const page = contactPage
   const address = addressLines(store)
   const mapQuery = store.mapQuery?.trim() || address.join(', ')

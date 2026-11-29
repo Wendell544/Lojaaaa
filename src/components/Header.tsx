@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { categories, store } from '../data/catalog'
+import { useCatalog } from '../data/catalog'
 import { useScrolled } from '../hooks/useScrolled'
 import { cx } from '../lib/cx'
 import { Icon } from './Icon'
@@ -13,6 +13,7 @@ const navClass = 'eyebrow link-line py-3 text-ink'
 
 /** Cabeçalho fixo e fino: menu, logo centralizado, busca e Instagram */
 export function Header() {
+  const { categories, store } = useCatalog()
   const [menuOpen, setMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const [catsOpen, setCatsOpen] = useState(false)

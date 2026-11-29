@@ -1,9 +1,10 @@
-import { home } from '../data/catalog'
+import { useCatalog } from '../data/catalog'
 import { Icon } from './Icon'
 import { Reveal } from './Reveal'
 
 /** Faixa de marca: frase da loja e valores (cruelty-free, curadoria, qualidade) */
 export function BrandBand() {
+  const { home } = useCatalog()
   const brand = home.brand
   if (!brand?.quote && !brand?.values?.length) return null
   return (

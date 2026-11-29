@@ -1,9 +1,10 @@
-import { home } from '../../data/catalog'
+import { useCatalog } from '../../data/catalog'
 import { Reveal } from '../Reveal'
 import { SectionHeading } from '../SectionHeading'
 
 /** Depoimentos estáticos (sem rotação automática) */
 export function Testimonials() {
+  const { home } = useCatalog()
   const items = home.testimonials?.items ?? []
   if (!items.length) return null
   return (

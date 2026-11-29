@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { buildYear, categories, store } from '../data/catalog'
+import { useCatalog } from '../data/catalog'
 import { addressLines, formatPhone } from '../lib/store-info'
 import { onlyDigits, whatsappUrl } from '../lib/whatsapp'
 import { Logo } from './Logo'
@@ -8,6 +8,7 @@ import { SocialLinks } from './SocialLinks'
 const linkClass = 'link-line py-1.5 text-[0.95rem]'
 
 export function Footer() {
+  const { buildYear, categories, store } = useCatalog()
   const copyright = (store.footer?.copyright || `© {ano} ${store.name}`).replace('{ano}', String(buildYear))
   const address = addressLines(store)
   return (

@@ -1,8 +1,9 @@
-import { store } from '../data/catalog'
+import { useCatalog } from '../data/catalog'
 import { cx } from '../lib/cx'
 
 /** Logo enviado no painel ou, se não houver, o nome da loja em tipografia serifada */
 export function Logo({ className, large }: { className?: string; large?: boolean }) {
+  const { store } = useCatalog()
   if (store.logo?.src) {
     return (
       <img

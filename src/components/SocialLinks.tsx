@@ -1,4 +1,4 @@
-import { store } from '../data/catalog'
+import { useCatalog } from '../data/catalog'
 import { cx } from '../lib/cx'
 import { Icon, type IconName } from './Icon'
 
@@ -11,6 +11,7 @@ const NETWORKS: { key: 'instagram' | 'tiktok' | 'facebook' | 'pinterest' | 'yout
 ]
 
 export function SocialLinks({ className }: { className?: string }) {
+  const { store } = useCatalog()
   const links = NETWORKS.filter((n) => store.social?.[n.key])
   if (!links.length) return null
   return (

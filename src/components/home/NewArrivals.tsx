@@ -1,10 +1,11 @@
-import { home, newProducts, products } from '../../data/catalog'
+import { useCatalog } from '../../data/catalog'
 import { Carousel } from '../Carousel'
 import { ProductCard } from '../ProductCard'
 import { SectionHeading } from '../SectionHeading'
 
 /** Carrossel com os produtos mais recentes marcados como "Novo" */
 export function NewArrivals() {
+  const { home, newProducts, products } = useCatalog()
   const list = (newProducts.length ? newProducts : [...products].sort((a, b) => Date.parse(b.date ?? '') - Date.parse(a.date ?? ''))).slice(0, 12)
   if (!list.length) return null
   return (

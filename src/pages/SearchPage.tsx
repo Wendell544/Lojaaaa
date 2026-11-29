@@ -4,10 +4,11 @@ import { Icon } from '../components/Icon'
 import { PageHeader } from '../components/PageHeader'
 import { ProductGrid } from '../components/ProductGrid'
 import { Seo } from '../components/Seo'
-import { products } from '../data/catalog'
+import { useCatalog } from '../data/catalog'
 import { searchProducts } from '../lib/catalog'
 
 export default function SearchPage() {
+  const { products } = useCatalog()
   const [params] = useSearchParams()
   const q = params.get('q') ?? ''
   const [value, setValue] = useState(q)

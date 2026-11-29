@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { contactPage, store } from '../data/catalog'
+import { useCatalog } from '../data/catalog'
 import { whatsappUrl } from '../lib/whatsapp'
 import { Icon } from './Icon'
 
@@ -11,6 +11,7 @@ type Status = { type: 'idle' | 'sending' | 'success' | 'error'; message?: string
  * - Senão, abre o WhatsApp da loja com a mensagem já escrita.
  */
 export function ContactForm() {
+  const { contactPage, store } = useCatalog()
   const [status, setStatus] = useState<Status>({ type: 'idle' })
   const endpoint = store.formEndpoint?.trim()
 

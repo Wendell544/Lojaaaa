@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
+import { refreshCatalog } from '../data/catalog'
 import { Footer } from './Footer'
 import { Header } from './Header'
 import { WhatsAppFloat } from './WhatsAppFloat'
@@ -22,6 +23,8 @@ export function Layout() {
   const firstLoad = useRef(true)
   useEffect(() => {
     firstLoad.current = false
+    // Busca os dados mais recentes do Supabase (preço, estoque, produtos novos...)
+    void refreshCatalog()
   }, [])
   return (
     <>

@@ -1,9 +1,10 @@
 import { PageHeader } from '../components/PageHeader'
 import { ProductGrid } from '../components/ProductGrid'
 import { Seo } from '../components/Seo'
-import { home, newProducts, products } from '../data/catalog'
+import { useCatalog } from '../data/catalog'
 
 export default function NewArrivalsPage() {
+  const { home, newProducts, products } = useCatalog()
   const list = newProducts.length ? newProducts : [...products].sort((a, b) => Date.parse(b.date ?? '') - Date.parse(a.date ?? '')).slice(0, 12)
   return (
     <>

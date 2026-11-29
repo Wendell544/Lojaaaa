@@ -1,4 +1,4 @@
-import { store } from '../data/catalog'
+import { useCatalog } from '../data/catalog'
 import { useScrolled } from '../hooks/useScrolled'
 import { cx } from '../lib/cx'
 import { whatsappUrl } from '../lib/whatsapp'
@@ -6,6 +6,7 @@ import { Icon } from './Icon'
 
 /** Botão flutuante discreto de atendimento (aparece depois que a pessoa rola a página) */
 export function WhatsAppFloat({ hidden }: { hidden?: boolean }) {
+  const { store } = useCatalog()
   const scrolled = useScrolled(480)
   if (!store.whatsapp) return null
   const visible = scrolled && !hidden

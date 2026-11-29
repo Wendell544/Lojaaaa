@@ -3,10 +3,9 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Vitrine premium de cosméticos e acessórios com painel Decap CMS, publicada no GitHub Pages.",
+  "description": "Vitrine premium de cosméticos e acessórios com painel próprio (Supabase), publicada no GitHub Pages.",
   "scripts": {
     "dev": "vite",
-    "cms": "decap-server",
     "build": "tsc --noEmit && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
@@ -17,6 +16,7 @@
     "node": ">=20.19"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.119.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.7"
@@ -29,7 +29,6 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^5.2.0",
-    "decap-server": "^3.11.6",
     "marked": "^16.4.2",
     "sharp": "^0.34.5",
     "tailwindcss": "^4.3.5",

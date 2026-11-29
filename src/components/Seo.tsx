@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo } from 'react'
-import { store } from '../data/catalog'
+import { useCatalog } from '../data/catalog'
 import { assetUrl, pageUrl } from '../lib/format'
 import { applySeo, type SeoData } from '../lib/seo'
 
@@ -20,20 +20,21 @@ interface SeoProps {
 }
 
 export function Seo({ title, description, path, image, type = 'website', jsonLd = [], noindex }: SeoProps) {
+  const { store, home } = useCatalog()
   const collector = useContext(SeoContext)
   const data = useMemo<SeoData>(
     () => ({
       title: title ? `${title} · ${store.name}` : store.seo?.title || store.name,
       description: (description || store.seo?.description || store.tagline || store.name).replace(/\s+/g, ' ').trim().slice(0, 300),
       url: pageUrl(path),
-      image: assetUrl(image || store.shareImage),
+      image: assetUrl(image || store.shareImage || home.hero?.image?.src),
       type,
       jsonLd,
       noindex,
       siteName: store.name,
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [title, description, path, image, type, JSON.stringify(jsonLd), noindex],
+    [store, home, title, description, path, image, type, JSON.stringify(jsonLd), noindex],
   )
   if (collector) collector.current = data
   useEffect(() => applySeo(data), [data])

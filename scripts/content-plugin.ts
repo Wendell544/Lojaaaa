@@ -9,22 +9,19 @@
 import { createReadStream, existsSync, statSync } from 'node:fs'
 import { readFile, readdir } from 'node:fs/promises'
 import { basename, extname, resolve, sep } from 'node:path'
-import { Marked } from 'marked'
 import type { Plugin } from 'vite'
+import { SUPABASE_ANON_KEY, SUPABASE_URL, supabaseConfigured } from '../src/config'
+import { fetchSupabaseRows } from '../src/data/live'
+import { contentFromRows } from '../src/data/rows'
 import type { SiteContent } from '../src/data/types'
+import { markdownToHtml } from '../src/lib/markdown'
 import { IMAGE_RE, ImagePipeline } from './images'
 
 const VIRTUAL_ID = 'virtual:content'
 const RESOLVED_ID = '\0virtual:content'
 const MARKDOWN_KEYS = new Set(['description', 'howToUse', 'ingredients', 'body'])
 
-const markdown = new Marked({ gfm: true, breaks: true, async: false })
-
-function toHtml(source: string) {
-  const html = markdown.parse(source.trim()) as string
-  // Links externos abrem em nova aba
-  return html.replace(/<a href="(https?:\/\/[^"]+)"/g, '<a href="$1" target="_blank" rel="noopener noreferrer"')
-}
+const toHtml = markdownToHtml
 
 async function readJson<T>(file: string, fallback?: T): Promise<T> {
   if (!existsSync(file)) {
@@ -156,6 +153,17 @@ export function contentPlugin(): Plugin {
 
     async load(id) {
       if (id !== RESOLVED_ID) return
+      // Loja configurada no Supabase: o site é gerado com os dados de lá
+      if (supabaseConfigured()) {
+        const rows = await fetchSupabaseRows(SUPABASE_URL, SUPABASE_ANON_KEY)
+        const fromSupabase = contentFromRows(rows)
+        if (fromSupabase) {
+          if (isBuild && !isSsr) this.info(`Supabase: ${fromSupabase.products.length} produtos, ${fromSupabase.categories.length} categorias`)
+          return `export default ${JSON.stringify(fromSupabase)}`
+        }
+        this.warn('Supabase conectado, mas a loja ainda não tem dados. Usando o conteúdo de exemplo de /content.')
+      }
+
       const images = new ImagePipeline({ root, base, mode: isBuild ? 'build' : 'dev' })
       const started = Date.now()
       const content = await loadContent(root, images)

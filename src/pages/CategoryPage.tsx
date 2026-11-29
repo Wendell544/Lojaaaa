@@ -5,13 +5,15 @@ import { Img } from '../components/Img'
 import { ProductGrid } from '../components/ProductGrid'
 import { Select } from '../components/Select'
 import { Seo } from '../components/Seo'
-import { categoryBySlug, products } from '../data/catalog'
+import { useCatalog } from '../data/catalog'
 import { cx } from '../lib/cx'
 import { filterProducts, finalPrice, PRICE_RANGES, SORT_OPTIONS, sortProducts, type SortKey } from '../lib/catalog'
 import { breadcrumbJsonLd, categoryJsonLd } from '../lib/structured-data'
+import { PageLoading } from '../components/PageLoading'
 import NotFoundPage from './NotFoundPage'
 
 export default function CategoryPage() {
+  const { categoryBySlug, products, live } = useCatalog()
   const { slug = '' } = useParams()
   const category = categoryBySlug.get(slug)
   const [params, setParams] = useSearchParams()
@@ -23,7 +25,7 @@ export default function CategoryPage() {
 
   const list = useMemo(() => sortProducts(filterProducts(all, { subcategory: sub, priceRange: range }), sort), [all, sub, range, sort])
 
-  if (!category) return <NotFoundPage />
+  if (!category) return live === 'pending' ? <PageLoading /> : <NotFoundPage />
 
   // Só mostra subcategorias e faixas de preço que têm produtos
   const subs = category.subcategories.filter((s) => all.some((p) => p.subcategory === s))

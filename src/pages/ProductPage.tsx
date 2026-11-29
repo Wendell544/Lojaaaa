@@ -9,12 +9,13 @@ import { ProductGallery } from '../components/product/ProductGallery'
 import { ShareButton } from '../components/product/ShareButton'
 import { VariantPicker } from '../components/product/VariantPicker'
 import { Seo } from '../components/Seo'
-import { productBySlug, products, store } from '../data/catalog'
+import { useCatalog } from '../data/catalog'
 import type { Product } from '../data/types'
 import { finalPrice, relatedProducts } from '../lib/catalog'
 import { pageUrl, plainText } from '../lib/format'
 import { breadcrumbJsonLd, productJsonLd } from '../lib/structured-data'
 import { fillTemplate, whatsappUrl } from '../lib/whatsapp'
+import { PageLoading } from '../components/PageLoading'
 import NotFoundPage from './NotFoundPage'
 
 const DEFAULT_MESSAGE = 'Olá! Tenho interesse em: {produto}{variacao} — {preco}. {link}'
@@ -39,13 +40,15 @@ function priceFor(product: Product, selection: Record<string, string>) {
 }
 
 export default function ProductPage() {
+  const { productBySlug, live } = useCatalog()
   const { slug = '' } = useParams()
   const product = productBySlug.get(slug)
-  if (!product) return <NotFoundPage />
+  if (!product) return live === 'pending' ? <PageLoading /> : <NotFoundPage />
   return <ProductView key={product.slug} product={product} />
 }
 
 function ProductView({ product }: { product: Product }) {
+  const { products, store } = useCatalog()
   const [selection, setSelection] = useState(() => defaultSelection(product))
   const { price, salePrice } = priceFor(product, selection)
   const url = pageUrl(`/produto/${product.slug}`)

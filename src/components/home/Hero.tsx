@@ -1,10 +1,11 @@
-import { home } from '../../data/catalog'
+import { useCatalog } from '../../data/catalog'
 import { cx } from '../../lib/cx'
 import { Img } from '../Img'
 import { SmartLink } from '../SmartLink'
 
 /** Abertura em tela cheia: foto (ou vídeo) editorial, título curto, subtítulo e botão */
 export function Hero() {
+  const { home } = useCatalog()
   const hero = home.hero
   const light = hero.textColor === 'claro'
   const delay = (ms: number) => ({ animationDelay: `${ms}ms` })

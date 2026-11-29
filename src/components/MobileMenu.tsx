@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import { categories, store } from '../data/catalog'
+import { useCatalog } from '../data/catalog'
 import { useFocusTrap } from '../hooks/useFocusTrap'
 import { useLockBodyScroll } from '../hooks/useLockBodyScroll'
 import { cx } from '../lib/cx'
@@ -17,6 +17,7 @@ const LINKS = [
 
 /** Menu do celular em tela cheia */
 export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const { categories, store } = useCatalog()
   const ref = useRef<HTMLDivElement>(null)
   const [catsOpen, setCatsOpen] = useState(false)
   useFocusTrap(ref, open, onClose)

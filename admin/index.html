@@ -2,20 +2,16 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#F4F1ED" />
     <title>Painel da loja</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <script>
-      // O painel é iniciado por src/admin/main.ts, depois de registrar o campo de galeria e as pré-visualizações.
-      window.CMS_MANUAL_INIT = true
-    </script>
-    <!-- Decap CMS (versão fixa). Se o unpkg estiver fora do ar, carrega do jsDelivr. -->
-    <script
-      src="https://unpkg.com/decap-cms@3.17.0/dist/decap-cms.js"
-      onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/decap-cms@3.17.0/dist/decap-cms.js';document.head.appendChild(s)"
-    ></script>
-    <script type="module" src="/src/admin/main.ts"></script>
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   </head>
-  <body></body>
+  <body>
+    <div id="admin"></div>
+    <noscript>Ative o JavaScript para usar o painel.</noscript>
+    <script type="module" src="/src/admin/main.tsx"></script>
+  </body>
 </html>

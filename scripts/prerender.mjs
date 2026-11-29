@@ -4,9 +4,7 @@
  *  dist/index.html, dist/novidades.html, dist/produto/<slug>.html ...
  *  dist/404.html      → abre qualquer rota desconhecida pelo próprio app
  *  dist/sitemap.xml e dist/robots.txt
- *  dist/admin/painel.json → números do "Painel inicial" do /admin
  */
-import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
@@ -18,7 +16,7 @@ const ssrDir = resolve(root, 'dist-ssr')
 const ssrEntry = ['entry-server.js', 'entry-server.mjs'].map((f) => resolve(ssrDir, f)).find(existsSync)
 if (!ssrEntry) throw new Error('dist-ssr/entry-server.js não encontrado. Rode o build completo (npm run build).')
 
-const { render, routes, basePath, siteUrl } = await import(pathToFileURL(ssrEntry).href)
+const { render, routes, basePath, siteUrl, productDates } = await import(pathToFileURL(ssrEntry).href)
 const base = basePath.endsWith('/') ? basePath : `${basePath}/`
 const site = siteUrl.replace(/\/+$/, '')
 
@@ -72,20 +70,12 @@ await writeFile(
 
 // sitemap.xml
 const today = new Date().toISOString().slice(0, 10)
-const productDates = new Map()
-for (const file of readdirSync(resolve(root, 'content/produtos')).filter((f) => f.endsWith('.json'))) {
-  try {
-    const data = JSON.parse(readFileSync(resolve(root, 'content/produtos', file), 'utf8'))
-    productDates.set(file.replace(/\.json$/, ''), data)
-  } catch {
-    /* JSON inválido já é avisado no build */
-  }
-}
+const dates = productDates()
 const urls = all
   .filter((r) => r !== '/busca')
   .map((route) => {
     const slug = route.startsWith('/produto/') ? route.slice('/produto/'.length) : null
-    const date = slug && productDates.get(slug)?.date ? String(productDates.get(slug).date).slice(0, 10) : today
+    const date = slug && dates[slug] ? String(dates[slug]).slice(0, 10) : today
     const priority = route === '/' ? '1.0' : route.startsWith('/produto/') ? '0.8' : '0.6'
     return `  <url><loc>${site}${route === '/' ? '/' : route}</loc><lastmod>${date}</lastmod><priority>${priority}</priority></url>`
   })
@@ -95,87 +85,5 @@ await writeFile(
 )
 await writeFile(resolve(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: ${base}admin/\n\nSitemap: ${site}/sitemap.xml\n`)
 
-// Números do Painel inicial do /admin
-const products = [...productDates.entries()].map(([slug, p]) => ({ slug, ...p }))
-const labels = {
-  'content/settings/loja.json': 'Configurações da loja',
-  'content/settings/home.json': 'Página inicial',
-  'content/settings/categorias.json': 'Categorias',
-  'content/settings/ordem.json': 'Ordem dos produtos',
-  'content/settings/sobre.json': 'Página Sobre',
-  'content/settings/contato.json': 'Página Contato',
-  'content/settings/painel.json': 'Recados do painel',
-}
-const recent = []
-try {
-  const log = execFileSync(
-    'git',
-    ['log', '-n', '40', '--date=iso-strict', '--pretty=format:%x1e%an%x1f%ad%x1f%s', '--name-only', '--', 'content'],
-    { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] },
-  )
-  const seen = new Set()
-  for (const block of log.split('\x1e').filter(Boolean)) {
-    const [header, ...files] = block.trim().split('\n')
-    const [author, date, message] = header.split('\x1f')
-    for (const file of files.filter(Boolean)) {
-      if (seen.has(file) || file.startsWith('content/uploads/')) continue
-      seen.add(file)
-      const slug = file.match(/^content\/produtos\/(.+)\.json$/)?.[1]
-      const product = slug ? productDates.get(slug) : null
-      if (slug && !product) continue // produto excluído
-      recent.push({
-        title: product?.name ?? labels[file] ?? file,
-        type: slug ? 'produto' : 'pagina',
-        slug: slug ?? file.replace(/^content\/settings\/|\.json$/g, ''),
-        date,
-        author,
-        message,
-      })
-      if (recent.length >= 12) break
-    }
-    if (recent.length >= 12) break
-  }
-} catch {
-  /* sem histórico do git disponível */
-}
-await mkdir(resolve(dist, 'admin'), { recursive: true })
-await writeFile(
-  resolve(dist, 'admin/painel.json'),
-  JSON.stringify(
-    {
-      generatedAt: new Date().toISOString(),
-      siteUrl: `${site}/`,
-      notes: (() => {
-        try {
-          return JSON.parse(readFileSync(resolve(root, 'content/settings/painel.json'), 'utf8')).notes ?? ''
-        } catch {
-          return ''
-        }
-      })(),
-      totals: {
-        products: products.length,
-        visible: products.filter((p) => !p.hidden).length,
-        soldOut: products.filter((p) => p.stock === 'soldout').length,
-        hidden: products.filter((p) => p.hidden).length,
-        isNew: products.filter((p) => p.isNew && !p.hidden).length,
-        featured: products.filter((p) => p.featured && !p.hidden).length,
-      },
-      soldOut: products.filter((p) => p.stock === 'soldout').map((p) => ({ slug: p.slug, name: p.name })),
-      recent,
-    },
-    null,
-    2,
-  ),
-)
-
-// Preenche o repositório e a URL do site no config.yml do painel, se ainda estiverem com o texto de exemplo
-const configFile = resolve(dist, 'admin/config.yml')
-if (existsSync(configFile)) {
-  let config = await readFile(configFile, 'utf8')
-  if (process.env.GITHUB_REPOSITORY) config = config.replaceAll('SEU-USUARIO/SEU-REPOSITORIO', process.env.GITHUB_REPOSITORY)
-  config = config.replaceAll('https://SEU-SITE', site)
-  await writeFile(configFile, config)
-}
-
 await rm(ssrDir, { recursive: true, force: true })
-console.log(`✓ ${count} páginas pré-renderizadas + 404.html, sitemap.xml, robots.txt e admin/painel.json (${site})`)
+console.log(`✓ ${count} páginas pré-renderizadas + 404.html, sitemap.xml e robots.txt (${site})`)
