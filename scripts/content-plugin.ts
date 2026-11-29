@@ -155,13 +155,18 @@ export function contentPlugin(): Plugin {
       if (id !== RESOLVED_ID) return
       // Loja configurada no Supabase: o site é gerado com os dados de lá
       if (supabaseConfigured()) {
-        const rows = await fetchSupabaseRows(SUPABASE_URL, SUPABASE_ANON_KEY)
-        const fromSupabase = contentFromRows(rows)
-        if (fromSupabase) {
-          if (isBuild && !isSsr) this.info(`Supabase: ${fromSupabase.products.length} produtos, ${fromSupabase.categories.length} categorias`)
-          return `export default ${JSON.stringify(fromSupabase)}`
+        try {
+          const rows = await fetchSupabaseRows(SUPABASE_URL, SUPABASE_ANON_KEY)
+          const fromSupabase = contentFromRows(rows)
+          if (fromSupabase) {
+            if (isBuild && !isSsr) this.info(`Supabase: ${fromSupabase.products.length} produtos, ${fromSupabase.categories.length} categorias`)
+            return `export default ${JSON.stringify(fromSupabase)}`
+          }
+          this.warn('Supabase conectado, mas a loja ainda não tem dados. Usando o conteúdo de exemplo de /content.')
+        } catch (error) {
+          // Não derruba a publicação (ex.: tabelas ainda não criadas): publica com o conteúdo de exemplo
+          this.warn(`Não foi possível ler o Supabase (${(error as Error).message.slice(0, 200)}). Usando o conteúdo de exemplo de /content.`)
         }
-        this.warn('Supabase conectado, mas a loja ainda não tem dados. Usando o conteúdo de exemplo de /content.')
       }
 
       const images = new ImagePipeline({ root, base, mode: isBuild ? 'build' : 'dev' })
