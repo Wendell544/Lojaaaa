@@ -10,8 +10,8 @@
  *  (as alterações ficam salvas só no navegador).
  * ─────────────────────────────────────────────────────────────────────────
  */
-export const SUPABASE_URL = ''
-export const SUPABASE_ANON_KEY = ''
+export const https:/kjofxoskgkkyezmqowsx.supabase.co = ''
+export const sb_publishable_kEILqaBm8phI6oG6lcGmTw_MtVvp5o8 = ''
 
 /** Nome do "bucket" do Supabase Storage onde ficam as fotos */
 export const SUPABASE_BUCKET = 'fotos'
