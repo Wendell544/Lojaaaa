@@ -3,9 +3,10 @@ import { renderToString } from 'react-dom/server'
 import { StaticRouter } from 'react-router-dom'
 import { App } from './App'
 import { SeoContext } from './components/Seo'
-import { SUPABASE_ANON_KEY, SUPABASE_URL, supabaseConfigured } from './config'
+import { SUPABASE_ANON_KEY, SUPABASE_BUCKET, SUPABASE_URL, supabaseConfigured } from './config'
 import { getCatalog } from './data/catalog'
 import { DEMO_STORAGE_KEY } from './data/live'
+import { storagePathsIn } from './data/storage'
 import { contentVersion, VERSION_QUERIES } from './data/version'
 import { headHtml, type SeoData } from './lib/seo'
 
@@ -60,6 +61,11 @@ export function liveCheck() {
     /** código-fonte de contentVersion (a mesma conta feita no build) */
     versionSource: contentVersion.toString(),
   }
+}
+
+/** Fotos do Supabase Storage usadas por esta publicação (o painel não as apaga na limpeza) */
+export function publishedStoragePaths() {
+  return [...storagePathsIn(getCatalog().content, SUPABASE_BUCKET)].sort()
 }
 
 export { contentVersion }

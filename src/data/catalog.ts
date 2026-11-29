@@ -71,10 +71,32 @@ type LojaWindow = Window & {
   __lojaMostrar?: () => void
 }
 
-/** Mostra a página depois que a tela já foi atualizada com os dados certos */
-function reveal() {
+const nextFrame = () => new Promise<void>((done) => requestAnimationFrame(() => done()))
+
+/**
+ * Espera as fotos que aparecem na tela terminarem de carregar (no máximo `timeout` ms):
+ * assim a página já aparece com as fotos novas (ex.: banner trocado no painel), sem "piscar".
+ */
+async function visibleImagesReady(timeout = 1500) {
+  const height = window.innerHeight
+  const pending = [...document.querySelectorAll<HTMLImageElement>('#root img')].filter((img) => {
+    if (img.complete && img.naturalWidth > 0) return false
+    const box = img.getBoundingClientRect()
+    return box.width > 0 && box.bottom > 0 && box.top < height
+  })
+  if (!pending.length) return
+  const loaded = Promise.all(pending.map((img) => img.decode().catch(() => undefined)))
+  await Promise.race([loaded, new Promise((done) => setTimeout(done, timeout))])
+}
+
+/** Mostra a página (escondida pelo script do <head>) depois que a tela já tem os dados e as fotos certas */
+async function reveal() {
   const show = (window as LojaWindow).__lojaMostrar
-  if (show) requestAnimationFrame(() => requestAnimationFrame(show))
+  if (!show) return
+  await nextFrame()
+  await nextFrame()
+  if (document.documentElement.classList.contains('carregando-dados')) await visibleImagesReady()
+  show()
 }
 
 /**
@@ -89,7 +111,7 @@ let started = false
 export async function refreshCatalog() {
   if (started || typeof window === 'undefined') return
   started = true
-  if (!liveSource()) return reveal()
+  if (!liveSource()) return void reveal()
   try {
     const checked = await (window as LojaWindow).__lojaVersao
     if (checked && checked === current.content.version) {
@@ -107,7 +129,7 @@ export async function refreshCatalog() {
     console.warn('[loja] Não foi possível buscar os dados atualizados agora; mostrando a última publicação.', error)
     emit({ ...current, live: 'error' })
   } finally {
-    reveal()
+    void reveal()
   }
 }
 

@@ -13,6 +13,7 @@ export function Hero() {
     <section aria-labelledby="abertura-titulo" className="relative h-[100svh] max-h-[1100px] min-h-[600px] w-full overflow-hidden bg-sand">
       {hero.video ? (
         <video
+          key={hero.video}
           className="absolute inset-0 h-full w-full object-cover"
           autoPlay
           muted

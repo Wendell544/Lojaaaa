@@ -1,4 +1,5 @@
 import type { CategoryRow, ContentRows, ProductRow, SettingKey, SettingRow } from '../../data/rows'
+import type { StoredFile } from '../../data/storage'
 
 export interface AdminUser {
   email: string
@@ -33,6 +34,11 @@ export interface Backend {
   upload(path: string, file: Blob): Promise<string>
   /** No modo demonstração as fotos ficam no navegador: elas são reduzidas para caber */
   compactImages: boolean
+
+  /** Fotos guardadas (só com o Supabase): lista todos os arquivos do bucket */
+  listFiles?(): Promise<StoredFile[]>
+  /** Apaga arquivos do bucket (caminhos dentro do bucket) */
+  removeFiles?(paths: string[], onProgress?: (done: number, total: number) => void): Promise<void>
 
   importRows(rows: ContentRows): Promise<void>
 }

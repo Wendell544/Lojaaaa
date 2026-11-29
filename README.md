@@ -143,10 +143,18 @@ As instruções estão no próprio arquivo: você vai precisar de um token do Gi
 | Trocar a abertura, os destaques, os depoimentos e o Instagram | **Página inicial** |
 | Editar as páginas Sobre e Contato | **Sobre e Contato** |
 | Mudar logo, WhatsApp, endereço, horários e redes | **Configurações** |
+| Apagar fotos antigas que não são mais usadas (liberar espaço) | **Fotos guardadas** |
 
 **Fotos:** cada foto é recortada (4:5 nos produtos), compactada e salva em vários tamanhos
 automaticamente, direto no navegador, antes de ir para o Supabase. Prefira fotos com o produto
 centralizado e boa luz. Preencha a descrição da foto: ela ajuda quem usa leitor de tela e o Google.
+
+**Fotos guardadas (limpeza):** quando você troca ou remove uma foto, a antiga continua guardada no
+Supabase. Em **Fotos guardadas → Procurar fotos sem uso**, o painel mostra quantas fotos não aparecem
+mais em lugar nenhum (com miniaturas) e apaga com um clique, depois de pedir confirmação. Ele nunca
+apaga fotos em uso: de produtos (inclusive os escondidos), categorias, páginas, logo e imagem de
+compartilhamento; fotos que o site publicado ainda usa (até ele ser republicado); e fotos enviadas
+na última hora (um produto que ainda está sendo cadastrado).
 
 **Variações:** crie um grupo (ex.: “Cor”) com opções (ex.: “Rosé”, “Nude”). Uma opção pode ter cor
 (aparece como bolinha), preço próprio e pode estar esgotada. A opção escolhida vai na mensagem do

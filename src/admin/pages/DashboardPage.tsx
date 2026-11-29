@@ -151,6 +151,7 @@ export function DashboardPage() {
           {shortcut('/pagina-inicial', 'Página inicial', 'Abertura, destaques, depoimentos')}
           {shortcut('/configuracoes', 'Configurações', 'Logo, WhatsApp, endereço')}
           {shortcut('/paginas', 'Sobre e Contato', 'Textos das páginas')}
+          {backend.mode === 'supabase' ? shortcut('/fotos', 'Fotos guardadas', 'Apagar as que não são mais usadas') : null}
         </div>
       </section>
 

@@ -7,6 +7,7 @@ export function Logo({ className, large }: { className?: string; large?: boolean
   if (store.logo?.src) {
     return (
       <img
+        key={store.logo.src}
         src={store.logo.src}
         alt={store.name}
         width={store.logo.width}

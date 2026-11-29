@@ -28,6 +28,8 @@ export function Img({ image, alt, ratio, sizes = '100vw', priority, className, i
     >
       {image ? (
         <img
+          // Foto trocada no painel = elemento novo: o navegador não mostra a foto antiga enquanto baixa a nova
+          key={image.src}
           src={image.src}
           srcSet={image.srcSet || undefined}
           sizes={image.srcSet ? sizes : undefined}

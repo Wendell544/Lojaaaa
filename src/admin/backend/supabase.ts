@@ -1,6 +1,7 @@
 import { createClient, type User } from '@supabase/supabase-js'
 import { SUPABASE_ANON_KEY, SUPABASE_BUCKET, SUPABASE_URL } from '../../config'
 import type { CategoryRow, ContentRows, ProductRow, SettingRow } from '../../data/rows'
+import type { StoredFile } from '../../data/storage'
 import type { AdminUser, AuthEvent, Backend, NewProduct } from './types'
 
 function toAdminUser(user: User | null | undefined): AdminUser | null {
@@ -106,6 +107,34 @@ export function createSupabaseBackend(): Backend {
 
     async saveSetting(key, value) {
       return check<SettingRow>(await client.from('loja_settings').upsert({ key, value }).select().single())
+    },
+
+    async listFiles() {
+      const bucket = client.storage.from(SUPABASE_BUCKET)
+      const files: StoredFile[] = []
+      const walk = async (folder: string) => {
+        for (let offset = 0; ; offset += 1000) {
+          const items = check<{ name: string; id: string | null; metadata: { size?: number } | null; created_at?: string | null }[]>(
+            await bucket.list(folder, { limit: 1000, offset, sortBy: { column: 'name', order: 'asc' } }),
+          )
+          for (const item of items) {
+            const path = folder ? `${folder}/${item.name}` : item.name
+            if (item.id === null || !item.metadata) await walk(path)
+            else if (item.name !== '.emptyFolderPlaceholder') files.push({ path, size: Number(item.metadata.size ?? 0), createdAt: item.created_at ?? '' })
+          }
+          if (items.length < 1000) break
+        }
+      }
+      await walk('')
+      return files
+    },
+
+    async removeFiles(paths, onProgress) {
+      const bucket = client.storage.from(SUPABASE_BUCKET)
+      for (let i = 0; i < paths.length; i += 100) {
+        check(await bucket.remove(paths.slice(i, i + 100)))
+        onProgress?.(Math.min(paths.length, i + 100), paths.length)
+      }
     },
 
     async upload(path, file) {

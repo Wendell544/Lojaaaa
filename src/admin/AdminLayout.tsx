@@ -12,6 +12,13 @@ const ICON: Record<string, ReactNode> = {
   categorias: <path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" />,
   inicio: <path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" />,
   paginas: <path d="M6 3.5h9l3 3v14H6zM9 10h6M9 14h6" />,
+  fotos: (
+    <>
+      <rect x="3.5" y="5" width="17" height="14" rx="1.5" />
+      <circle cx="9" cy="10" r="1.6" />
+      <path d="m4 17 5-4.5 3.5 3 2.5-2 5 4" />
+    </>
+  ),
   config: (
     <>
       <circle cx="12" cy="12" r="3" />
@@ -26,6 +33,7 @@ const NAV = [
   { to: '/categorias', label: 'Categorias', icon: 'categorias' },
   { to: '/pagina-inicial', label: 'Página inicial', icon: 'inicio' },
   { to: '/paginas', label: 'Sobre e Contato', icon: 'paginas' },
+  { to: '/fotos', label: 'Fotos guardadas', icon: 'fotos' },
   { to: '/configuracoes', label: 'Configurações', icon: 'config' },
 ]
 

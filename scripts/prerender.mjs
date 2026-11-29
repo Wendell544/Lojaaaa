@@ -16,7 +16,7 @@ const ssrDir = resolve(root, 'dist-ssr')
 const ssrEntry = ['entry-server.js', 'entry-server.mjs'].map((f) => resolve(ssrDir, f)).find(existsSync)
 if (!ssrEntry) throw new Error('dist-ssr/entry-server.js não encontrado. Rode o build completo (npm run build).')
 
-const { render, routes, basePath, siteUrl, productDates, liveCheck, contentVersion } = await import(pathToFileURL(ssrEntry).href)
+const { render, routes, basePath, siteUrl, productDates, liveCheck, contentVersion, publishedStoragePaths } = await import(pathToFileURL(ssrEntry).href)
 const base = basePath.endsWith('/') ? basePath : `${basePath}/`
 const site = siteUrl.replace(/\/+$/, '')
 
@@ -149,7 +149,11 @@ await writeFile(resolve(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow:
 
 // versao.txt: versão dos dados desta publicação (o GitHub Actions compara com o Supabase e
 // publica de novo quando algo muda no painel — .github/workflows/verificar.yml)
-if (check.mode === 'supabase') await writeFile(resolve(dist, 'versao.txt'), `${check.version}\n`)
+if (check.mode === 'supabase') {
+  await writeFile(resolve(dist, 'versao.txt'), `${check.version}\n`)
+  // fotos-em-uso.json: fotos que este HTML publicado usa (a limpeza do painel não apaga estas)
+  await writeFile(resolve(dist, 'fotos-em-uso.json'), `${JSON.stringify({ version: check.version, paths: publishedStoragePaths() })}\n`)
+}
 
 await rm(ssrDir, { recursive: true, force: true })
 await rm(resolve(root, 'node_modules/.loja'), { recursive: true, force: true })

@@ -9,6 +9,7 @@ import { PagesEditPage } from './pages/PagesEditPage'
 import { ProductEditPage } from './pages/ProductEditPage'
 import { ProductsPage } from './pages/ProductsPage'
 import { SettingsPage } from './pages/SettingsPage'
+import { StoragePage } from './pages/StoragePage'
 import { DataProvider, useAuth, useData } from './state'
 
 function Center({ children }: { children: ReactNode }) {
@@ -80,6 +81,7 @@ export function AdminApp() {
             <Route path="pagina-inicial" element={<HomeEditPage />} />
             <Route path="paginas" element={<PagesEditPage />} />
             <Route path="configuracoes" element={<SettingsPage />} />
+            <Route path="fotos" element={<StoragePage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Routes>
