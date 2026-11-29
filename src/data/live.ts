@@ -34,9 +34,9 @@ export async function fetchSupabaseRows(
     return (await response.json()) as T
   }
   const [settings, categories, products] = await Promise.all([
-    get<SettingRow[]>('settings?select=key,value'),
-    get<CategoryRow[]>('categories?select=*&order=position.asc'),
-    get<ProductRow[]>('products?select=*&hidden=eq.false&order=position.asc,created_at.desc'),
+    get<SettingRow[]>('loja_settings?select=key,value'),
+    get<CategoryRow[]>('loja_categories?select=*&order=position.asc'),
+    get<ProductRow[]>('loja_products?select=*&hidden=eq.false&order=position.asc,created_at.desc'),
   ])
   return { settings, categories, products }
 }

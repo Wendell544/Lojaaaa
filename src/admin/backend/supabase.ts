@@ -65,9 +65,9 @@ export function createSupabaseBackend(): Backend {
 
     async loadAll(): Promise<ContentRows> {
       const [settings, categories, products] = await Promise.all([
-        client.from('settings').select('*'),
-        client.from('categories').select('*').order('position'),
-        client.from('products').select('*').order('position').order('created_at', { ascending: false }),
+        client.from('loja_settings').select('*'),
+        client.from('loja_categories').select('*').order('position'),
+        client.from('loja_products').select('*').order('position').order('created_at', { ascending: false }),
       ])
       return {
         settings: check<SettingRow[]>(settings),
@@ -77,35 +77,35 @@ export function createSupabaseBackend(): Backend {
     },
 
     async saveProduct(row: NewProduct, id?: string) {
-      const query = id ? client.from('products').update(row).eq('id', id) : client.from('products').insert(row)
+      const query = id ? client.from('loja_products').update(row).eq('id', id) : client.from('loja_products').insert(row)
       return check<ProductRow>(await query.select().single())
     },
 
     async deleteProduct(id) {
-      check(await client.from('products').delete().eq('id', id))
+      check(await client.from('loja_products').delete().eq('id', id))
     },
 
     async setProductPositions(list) {
-      await inBatches(list, 8, async ({ id, position }) => check(await client.from('products').update({ position }).eq('id', id)))
+      await inBatches(list, 8, async ({ id, position }) => check(await client.from('loja_products').update({ position }).eq('id', id)))
     },
 
     async saveCategory(row, previousSlug) {
       const query = previousSlug
-        ? client.from('categories').update(row).eq('slug', previousSlug)
-        : client.from('categories').insert(row)
+        ? client.from('loja_categories').update(row).eq('slug', previousSlug)
+        : client.from('loja_categories').insert(row)
       return check<CategoryRow>(await query.select().single())
     },
 
     async deleteCategory(slug) {
-      check(await client.from('categories').delete().eq('slug', slug))
+      check(await client.from('loja_categories').delete().eq('slug', slug))
     },
 
     async setCategoryPositions(list) {
-      await inBatches(list, 8, async ({ slug, position }) => check(await client.from('categories').update({ position }).eq('slug', slug)))
+      await inBatches(list, 8, async ({ slug, position }) => check(await client.from('loja_categories').update({ position }).eq('slug', slug)))
     },
 
     async saveSetting(key, value) {
-      return check<SettingRow>(await client.from('settings').upsert({ key, value }).select().single())
+      return check<SettingRow>(await client.from('loja_settings').upsert({ key, value }).select().single())
     },
 
     async upload(path, file) {
@@ -116,10 +116,10 @@ export function createSupabaseBackend(): Backend {
 
     async importRows(rows) {
       const categories = rows.categories.map((c, i) => ({ ...c, position: i, updated_at: undefined, updated_by: undefined }))
-      check(await client.from('categories').upsert(categories))
-      check(await client.from('settings').upsert(rows.settings.map(({ key, value }) => ({ key, value }))))
+      check(await client.from('loja_categories').upsert(categories))
+      check(await client.from('loja_settings').upsert(rows.settings.map(({ key, value }) => ({ key, value }))))
       const products = rows.products.map(({ id: _id, updated_at: _u, updated_by: _b, ...rest }) => rest)
-      await inBatches(products, 10, async (p) => check(await client.from('products').upsert(p, { onConflict: 'slug' })))
+      await inBatches(products, 10, async (p) => check(await client.from('loja_products').upsert(p, { onConflict: 'slug' })))
     },
   }
 }

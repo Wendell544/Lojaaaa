@@ -59,9 +59,9 @@ mais rápida para o Brasil. O plano gratuito atende bem uma vitrine.
 No Supabase, abra **SQL Editor**, cole **todo** o arquivo [`supabase/schema.sql`](supabase/schema.sql)
 e clique em **Run**. Ele cria:
 
-- as tabelas de produtos, categorias e textos;
+- as tabelas `loja_products`, `loja_categories` e `loja_settings` (o prefixo `loja_` evita conflito com outras tabelas do seu projeto);
 - as regras de segurança: o site só lê, e só o administrador grava;
-- o espaço de fotos `fotos`.
+- o espaço de fotos `loja-fotos`.
 
 Ele pode ser executado de novo depois, sem perder dados.
 

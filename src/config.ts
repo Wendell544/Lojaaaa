@@ -14,7 +14,7 @@ export const SUPABASE_URL = 'https://kjofxoskgkkyezmqowsx.supabase.co'
 export const SUPABASE_ANON_KEY = 'sb_publishable_kEILqaBm8phI6oG6lcGmTw_MtVvp5o8'
 
 /** Nome do "bucket" do Supabase Storage onde ficam as fotos */
-export const SUPABASE_BUCKET = 'fotos'
+export const SUPABASE_BUCKET = 'loja-fotos'
 
 /** Minutos sem uso até o painel sair sozinho */
 export const ADMIN_IDLE_MINUTES = 30

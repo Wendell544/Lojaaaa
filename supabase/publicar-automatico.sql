@@ -28,7 +28,7 @@ begin
 end;
 $$;
 
-create or replace function public.republicar_site()
+create or replace function public.loja_republicar_site()
 returns trigger
 language plpgsql
 security definer
@@ -56,12 +56,12 @@ begin
 end;
 $$;
 
-drop trigger if exists republicar_produtos on public.products;
-create trigger republicar_produtos after insert or update or delete on public.products
-  for each statement execute function public.republicar_site();
-drop trigger if exists republicar_categorias on public.categories;
-create trigger republicar_categorias after insert or update or delete on public.categories
-  for each statement execute function public.republicar_site();
-drop trigger if exists republicar_textos on public.settings;
-create trigger republicar_textos after insert or update or delete on public.settings
-  for each statement execute function public.republicar_site();
+drop trigger if exists loja_republicar_produtos on public.loja_products;
+create trigger loja_republicar_produtos after insert or update or delete on public.loja_products
+  for each statement execute function public.loja_republicar_site();
+drop trigger if exists loja_republicar_categorias on public.loja_categories;
+create trigger loja_republicar_categorias after insert or update or delete on public.loja_categories
+  for each statement execute function public.loja_republicar_site();
+drop trigger if exists loja_republicar_textos on public.loja_settings;
+create trigger loja_republicar_textos after insert or update or delete on public.loja_settings
+  for each statement execute function public.loja_republicar_site();

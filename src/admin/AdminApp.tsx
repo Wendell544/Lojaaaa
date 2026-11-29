@@ -23,7 +23,7 @@ function DataGate({ children }: { children: ReactNode }) {
         <div className="a-card max-w-md">
           <p className="font-serif text-2xl">Não foi possível carregar a loja</p>
           <p className="mt-3 text-[0.9rem] text-stone-ink">
-            {/relation .* does not exist|schema cache/i.test(error)
+            {/relation .* does not exist|schema cache|loja_/i.test(error)
               ? 'As tabelas ainda não existem no Supabase. Rode o arquivo supabase/schema.sql no SQL Editor (passo 3 do README).'
               : error}
           </p>
